@@ -154,4 +154,34 @@
     to { opacity: 1; transform: translateY(0); }
   }
   .animate-fade-up { animation: fade-up 0.7s cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+  /* Scroll reveal — toggled by IntersectionObserver in <Reveal /> */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1); }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-32px); transition: opacity .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1); }
+  .reveal-left.is-visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(32px); transition: opacity .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1); }
+  .reveal-right.is-visible { opacity: 1; transform: translateX(0); }
+  .reveal-scale { opacity: 0; transform: scale(.94); transition: opacity .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1); }
+  .reveal-scale.is-visible { opacity: 1; transform: scale(1); }
+
+  .story-link { @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left; }
+  .hover-scale { @apply transition-transform duration-300 hover:scale-[1.03]; }
+  .hover-lift { @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-elegant; }
+
+  .text-shimmer {
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--brand-red)), hsl(var(--brand-green)), hsl(var(--primary)));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+
+  .aurora { filter: blur(80px); opacity: .35; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1 !important; transform: none !important; }
+    .animate-float, .animate-blob, .animate-spin-slow, .animate-marquee, .text-shimmer, .animate-ping-soft { animation: none !important; }
+  }
 }

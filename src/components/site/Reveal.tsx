@@ -8,7 +8,6 @@ interface RevealProps {
   variant?: Variant;
   delay?: number;
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
   once?: boolean;
 }
 
@@ -24,10 +23,9 @@ export const Reveal = ({
   variant = "up",
   delay = 0,
   className,
-  as: Tag = "div",
   once = true,
 }: RevealProps) => {
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -51,12 +49,12 @@ export const Reveal = ({
   const style: CSSProperties = delay ? { transitionDelay: `${delay}ms` } : {};
 
   return (
-    <Tag
-      ref={ref as never}
+    <div
+      ref={ref}
       style={style}
       className={cn(variantClass[variant], visible && "is-visible", className)}
     >
       {children}
-    </Tag>
+    </div>
   );
 };

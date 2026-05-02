@@ -1,0 +1,118 @@
+<script setup lang="ts">
+import { Smartphone, CheckCircle2, ArrowRight, Code2, LayoutTemplate, Database, Zap, Shield, Monitor } from "lucide-vue-next";
+
+useHead({
+  title: 'Native Android & iOS Apps — PacketVision'
+})
+</script>
+
+<template>
+  <div class="overflow-hidden">
+    <!-- Hero Header -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-surface overflow-hidden">
+      <div class="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-5"></div>
+      <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+      
+      <div class="container relative z-10 text-center max-w-4xl mx-auto animate-fade-up">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-secondary mb-8 shadow-soft text-brand-green">
+          <Smartphone class="w-8 h-8" />
+        </div>
+        <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tighter mb-6 leading-tight">
+          Native <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-green to-primary">Android & iOS</span> Apps
+        </h1>
+        <p class="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          Engaging mobile experiences that live in your customers' pockets. We build intuitive, high-performance applications for both platforms with a single codebase.
+        </p>
+      </div>
+    </section>
+
+    <!-- Deep Dive Section -->
+    <section class="py-24 bg-background">
+      <div class="container">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="relative h-[500px] rounded-3xl border border-border bg-card shadow-elegant overflow-hidden animate-scale-in lg:order-2">
+             <div class="absolute inset-0 bg-gradient-to-tr from-brand-green/10 via-transparent to-primary/10"></div>
+             <div class="absolute inset-0 grid-blueprint opacity-20"></div>
+             <div class="absolute inset-0 flex items-center justify-center p-8">
+                <div class="w-[260px] h-[520px] rounded-[3rem] border-[8px] border-surface-muted bg-background shadow-2xl relative overflow-hidden animate-float">
+                   <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-surface-muted rounded-b-2xl z-20"></div>
+                   <div class="p-6 pt-12 space-y-6">
+                      <div class="h-8 w-1/2 bg-secondary rounded-full"></div>
+                      <div class="h-32 w-full bg-gradient-to-br from-brand-green/20 to-primary/20 rounded-2xl"></div>
+                      <div class="space-y-3">
+                         <div class="h-4 w-full bg-secondary rounded"></div>
+                         <div class="h-4 w-3/4 bg-secondary rounded"></div>
+                      </div>
+                   </div>
+                </div>
+             </div>
+          </div>
+          <div class="animate-fade-in-left lg:order-1">
+            <h2 class="font-display text-4xl font-bold mb-6">Your brand, everywhere.</h2>
+            <p class="text-lg text-muted-foreground leading-relaxed mb-8">
+              Your business needs to be where your customers are. We build intuitive, high-performance mobile applications for both Android and iOS. Using cutting-edge cross-platform technologies like React Native and Flutter, we deliver native-like performance from a single codebase.
+            </p>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <CheckCircle2 class="w-6 h-6 text-brand-green shrink-0 mt-0.5" />
+                <div>
+                  <h4 class="font-bold">Cross-platform development</h4>
+                  <p class="text-muted-foreground text-sm">One codebase, two platforms. Lower cost, faster shipping, same high quality.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <CheckCircle2 class="w-6 h-6 text-brand-green shrink-0 mt-0.5" />
+                <div>
+                  <h4 class="font-bold">Native Device APIs</h4>
+                  <p class="text-muted-foreground text-sm">Full access to Camera, GPS, Notifications, and biometrics.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <CheckCircle2 class="w-6 h-6 text-brand-green shrink-0 mt-0.5" />
+                <div>
+                  <h4 class="font-bold">App Store Optimization</h4>
+                  <p class="text-muted-foreground text-sm">We handle the submission and optimization for both major app stores.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Stack -->
+    <section class="py-24 bg-surface border-y border-border">
+      <div class="container text-center">
+        <h3 class="font-display text-3xl font-bold mb-12">Mobile Technologies</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+           <div class="p-6 bg-card border border-border rounded-xl">
+              <Code2 class="w-8 h-8 text-primary mx-auto mb-4" />
+              <h4 class="font-bold">React Native</h4>
+           </div>
+           <div class="p-6 bg-card border border-border rounded-xl">
+              <Zap class="w-8 h-8 text-brand-green mx-auto mb-4" />
+              <h4 class="font-bold">Flutter</h4>
+           </div>
+           <div class="p-6 bg-card border border-border rounded-xl">
+              <Smartphone class="w-8 h-8 text-brand-red mx-auto mb-4" />
+              <h4 class="font-bold">Swift / Kotlin</h4>
+           </div>
+           <div class="p-6 bg-card border border-border rounded-xl">
+              <Shield class="w-8 h-8 text-primary mx-auto mb-4" />
+              <h4 class="font-bold">Firebase</h4>
+           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 text-center">
+       <div class="container">
+          <h2 class="font-display text-4xl font-bold mb-6">Ready to build your app?</h2>
+          <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-md text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-8 py-4 shadow-lg hover:-translate-y-1 duration-300">
+             Start Your Project <ArrowRight class="ml-2 w-5 h-5" />
+          </NuxtLink>
+       </div>
+    </section>
+  </div>
+</template>

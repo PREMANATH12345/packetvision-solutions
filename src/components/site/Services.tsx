@@ -2,6 +2,7 @@ import {
   Globe, Smartphone, MonitorCog, Server, PencilRuler,
   Megaphone, MessageCircle, ShoppingCart,
 } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 const services = [
   { icon: Globe, title: "Website Development", desc: "Marketing sites, SaaS dashboards, and content platforms — fast, accessible, SEO-optimised.", accent: "text-primary" },
@@ -18,37 +19,36 @@ export const Services = () => {
   return (
     <section id="services" className="relative py-20 lg:py-28">
       <div className="container">
-        <div className="max-w-2xl mb-14">
+        <Reveal className="max-w-2xl mb-14">
           <div className="font-mono text-xs uppercase tracking-widest text-primary mb-3">
             // 01 — Capabilities
           </div>
           <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tighter mb-4">
-            Everything you need <span className="text-gradient-brand">under one roof</span>.
+            Everything you need <span className="text-shimmer">under one roof</span>.
           </h2>
           <p className="text-lg text-muted-foreground">
             From the first wireframe to the last deploy — we handle product,
             engineering, infrastructure, and growth so you can focus on customers.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-lg overflow-hidden">
-          {services.map((s) => {
+          {services.map((s, i) => {
             const Icon = s.icon;
             return (
-              <div
-                key={s.title}
-                className="group relative bg-card p-7 hover:bg-surface-muted transition-colors"
-              >
-                <div className={`mb-5 inline-flex size-11 items-center justify-center rounded-md bg-secondary ${s.accent} transition-transform group-hover:-translate-y-0.5`}>
-                  <Icon className="size-5" />
+              <Reveal key={s.title} delay={i * 70} variant="scale">
+                <div className="group relative bg-card p-7 hover:bg-surface-muted transition-colors h-full">
+                  <div className={`mb-5 inline-flex size-11 items-center justify-center rounded-md bg-secondary ${s.accent} transition-all duration-300 group-hover:-translate-y-1 group-hover:scale-110`}>
+                    <Icon className="size-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold mb-2 tracking-tight">
+                    {s.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {s.desc}
+                  </p>
                 </div>
-                <h3 className="font-display text-lg font-semibold mb-2 tracking-tight">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {s.desc}
-                </p>
-              </div>
+              </Reveal>
             );
           })}
         </div>

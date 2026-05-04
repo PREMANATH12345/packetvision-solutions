@@ -132,39 +132,41 @@ const detailedServices = [
           <div :class="['grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center', service.reversed ? '' : '']">
             
             <!-- Content Side -->
-            <div :class="['flex flex-col animate-fade-up', service.reversed ? 'lg:order-2' : 'lg:order-1']">
-              <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-secondary mb-8 shadow-soft relative group">
-                <div :class="['absolute inset-0 bg-' + service.accent + '/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500']"></div>
-                <component :is="service.icon" :class="['w-8 h-8 text-' + service.accent]" />
-              </div>
-              
-              <h2 class="font-display text-4xl lg:text-5xl font-bold tracking-tight mb-4">
-                {{ service.title }}
-              </h2>
-              <p class="text-xl font-medium text-muted-foreground mb-6">
-                {{ service.subtitle }}
-              </p>
-              <p class="text-lg text-muted-foreground leading-relaxed mb-8">
-                {{ service.description }}
-              </p>
-              
-              <div class="space-y-4 mb-10">
-                <div v-for="feat in service.features" :key="feat" class="flex items-start gap-3">
-                  <CheckCircle2 :class="['w-6 h-6 shrink-0 mt-0.5 text-' + service.accent]" />
-                  <span class="text-foreground font-medium">{{ feat }}</span>
+            <SiteReveal :animation="service.reversed ? 'fade-right' : 'fade-left'" :class="['flex flex-col', service.reversed ? 'lg:order-2' : 'lg:order-1']">
+              <div>
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-secondary mb-8 shadow-soft relative group">
+                  <div :class="['absolute inset-0 bg-' + service.accent + '/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500']"></div>
+                  <component :is="service.icon" :class="['w-8 h-8 text-' + service.accent]" />
+                </div>
+                
+                <h2 class="font-display text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+                  {{ service.title }}
+                </h2>
+                <p class="text-xl font-medium text-muted-foreground mb-6">
+                  {{ service.subtitle }}
+                </p>
+                <p class="text-lg text-muted-foreground leading-relaxed mb-8">
+                  {{ service.description }}
+                </p>
+                
+                <div class="space-y-4 mb-10">
+                  <div v-for="feat in service.features" :key="feat" class="flex items-start gap-3">
+                    <CheckCircle2 :class="['w-6 h-6 shrink-0 mt-0.5 text-' + service.accent]" />
+                    <span class="text-foreground font-medium">{{ feat }}</span>
+                  </div>
+                </div>
+                
+                <div>
+                  <NuxtLink :to="'/services/' + service.id.split('-')[0]" :class="['inline-flex items-center font-semibold transition-colors hover:text-' + service.accent, 'text-' + service.accent]">
+                    View Detailed Service
+                    <ArrowRight class="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+                  </NuxtLink>
                 </div>
               </div>
-              
-              <div>
-                <NuxtLink :to="'/services/' + service.id.split('-')[0]" :class="['inline-flex items-center font-semibold transition-colors hover:text-' + service.accent, 'text-' + service.accent]">
-                  View Detailed Service
-                  <ArrowRight class="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
-                </NuxtLink>
-              </div>
-            </div>
+            </SiteReveal>
 
             <!-- Visual Abstract Side -->
-            <div :class="['relative h-[500px] rounded-3xl border border-border bg-card shadow-elegant overflow-hidden group animate-scale-in', service.reversed ? 'lg:order-1' : 'lg:order-2']">
+            <SiteReveal :animation="service.reversed ? 'fade-left' : 'fade-right'" :class="['relative h-[500px] rounded-3xl border border-border bg-card shadow-elegant overflow-hidden group', service.reversed ? 'lg:order-1' : 'lg:order-2']">
               <!-- Animated Background Gradient -->
               <div :class="['absolute -inset-20 bg-gradient-to-tr opacity-20 blur-3xl transition-transform duration-1000 group-hover:scale-110', 
                 service.accent === 'primary' ? 'from-primary via-blue-400 to-transparent' : 
@@ -207,7 +209,7 @@ const detailedServices = [
                   </div>
                 </div>
               </div>
-            </div>
+            </SiteReveal>
 
           </div>
         </div>
@@ -215,15 +217,17 @@ const detailedServices = [
     </div>
 
     <!-- CTA Section -->
-    <section class="py-24 bg-primary text-primary-foreground text-center relative overflow-hidden">
-      <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-10 mix-blend-overlay"></div>
-      <div class="container relative z-10 max-w-3xl mx-auto animate-fade-up">
-        <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Ready to scale your digital presence?</h2>
-        <p class="text-xl opacity-90 mb-10">We bring the engineering firepower so you can focus on leading your market.</p>
-        <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-md text-lg font-semibold bg-background text-primary hover:bg-surface transition-colors h-14 px-8 py-4 shadow-lg hover:-translate-y-1 duration-300">
-          Start a Conversation
-        </NuxtLink>
-      </div>
-    </section>
+    <SiteReveal animation="fade-up">
+      <section class="py-24 bg-primary text-primary-foreground text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-10 mix-blend-overlay"></div>
+        <div class="container relative z-10 max-w-3xl mx-auto">
+          <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Ready to scale your digital presence?</h2>
+          <p class="text-xl opacity-90 mb-10">We bring the engineering firepower so you can focus on leading your market.</p>
+          <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-md text-lg font-semibold bg-background text-primary hover:bg-surface transition-colors h-14 px-8 py-4 shadow-lg hover:-translate-y-1 duration-300">
+            Start a Conversation
+          </NuxtLink>
+        </div>
+      </section>
+    </SiteReveal>
   </div>
 </template>

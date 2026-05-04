@@ -46,7 +46,7 @@ onUnmounted(() => {
       >
         <NuxtLink to="/" class="flex items-center gap-2.5 group">
           <div class="relative overflow-hidden rounded-lg">
-             <img src="/logo.png" alt="PacketVision logo" class="h-8 w-8 object-contain transition-transform group-hover:scale-110" />
+             <img src="/logo.png" alt="PacketVision logo" class="h-16 w-16 object-contain transition-transform group-hover:scale-110" />
           </div>
         </NuxtLink>
 
@@ -113,10 +113,7 @@ onUnmounted(() => {
       <slot />
     </main>
 
-    <footer class="border-t border-border bg-muted/20 py-12">
-      <div class="container text-center">
-        <p class="text-sm text-muted-foreground">© 2026 PacketVision. All rights reserved.</p>
-      </div>
-    </footer>
+    <SiteFooter />
+    <SiteChatBot />
   </div>
 </template>

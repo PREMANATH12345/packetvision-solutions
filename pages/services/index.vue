@@ -1,95 +1,136 @@
 <script setup lang="ts">
-import { 
-  Globe, Smartphone, Server, Megaphone, 
-  CheckCircle2, ArrowRight, Code2, Database, LayoutTemplate 
+import {
+  Globe, Smartphone, Server, Megaphone,
+  CheckCircle2, ArrowRight, Database, ShieldCheck
 } from "lucide-vue-next";
+import type { BrandKey } from "~/components/site/BrandIcon.vue";
+
+useSeoMeta({
+  title: 'Our Services — Android, iOS, Web & Custom Software | PacketVision',
+  description: 'Explore PacketVision engineering services: native Android & iOS mobile apps, enterprise web platforms, custom CRM & billing, cloud DevOps, and Meta/WhatsApp/Gmail integrations.',
+  ogTitle: 'PacketVision Engineering Services',
+  ogDescription: 'Full-cycle software engineering for mobile apps, web platforms, custom CRM/ERP, cloud infrastructure, and WhatsApp/Meta/Gmail automation.',
+  ogImage: '/images/web-platform-workspace.jpg',
+})
 
 useHead({
-  title: 'Our Services — Android, iOS & Web Solutions',
-  meta: [
-    { name: 'description', content: 'Explore our full range of engineering services, from native mobile apps to enterprise web platforms and custom software.' }
-  ]
+  link: [{ rel: 'canonical', href: 'https://packetvision.solutions/services' }]
 })
 
 const detailedServices = [
   {
     id: "web-dev",
+    slug: "web",
     title: "Enterprise Web Development",
-    subtitle: "High-performance websites and web applications built for scale.",
-    description: "We don't just build websites; we engineer digital platforms. Our web development process focuses on creating lightning-fast, SEO-optimized, and highly secure web experiences. Whether you need a corporate marketing site, a complex SaaS dashboard, or a content-heavy portal, we leverage modern frameworks like Vue, Nuxt, React, and Next.js to deliver scalable solutions that load in milliseconds.",
+    subtitle: "High-performance websites and SaaS platforms built for scale.",
+    description: "We engineer lightning-fast, SEO-optimized, and secure web experiences. Whether you need a corporate platform, a multi-tenant SaaS dashboard, or a modern commerce storefront, we leverage Vue, Nuxt, React, and Next.js to deliver sub-second experiences.",
     icon: Globe,
+    image: "/images/web-platform-workspace.jpg",
+    imageAlt: "Enterprise web analytics dashboard on studio workstation",
+    metric: "99/100 Core Web Vitals",
+    brands: ["google", "gmail", "stripe", "razorpay"] as BrandKey[],
     features: [
-      "Custom Frontend Architecture (Vue/React)",
+      "Custom Frontend Architecture (Vue / Nuxt / React)",
       "Server-Side Rendering for maximum SEO",
-      "Headless CMS Integration",
+      "Headless CMS & Google Workspace Integration",
       "Progressive Web App (PWA) Capabilities",
-      "Advanced Web Core Vitals optimization"
+      "Sub-second Edge Caching & Performance"
     ],
-    accent: "brand-red",
+    textClass: "text-brand-red",
+    bgClass: "bg-brand-red/10",
+    spotlight: "hsl(var(--brand-red) / 0.14)",
     reversed: false
   },
   {
     id: "mobile-dev",
+    slug: "mobile",
     title: "Native & Cross-Platform Mobile Apps",
-    subtitle: "Engaging mobile experiences that live in your customers' pockets.",
-    description: "Your business needs to be where your customers are. We build intuitive, high-performance mobile applications for both iOS and Android. Using cutting-edge cross-platform technologies like React Native and Flutter, we deliver native-like performance from a single codebase, drastically reducing time-to-market while ensuring a flawless, crash-free user experience.",
+    subtitle: "Engaging Android & iOS apps that live in your customers' pockets.",
+    description: "We build intuitive, high-performance mobile applications for both iOS and Android using React Native, Flutter, Swift, and Kotlin—delivering smooth 60fps animations, offline-first sync, and end-to-end App Store & Google Play publishing.",
     icon: Smartphone,
+    image: "/images/mobile-app-showcase.jpg",
+    imageAlt: "Hands holding sleek smartphone running enterprise mobile app",
+    metric: "4.9★ Average Store Rating",
+    brands: ["android", "apple", "whatsapp", "razorpay"] as BrandKey[],
     features: [
-      "Cross-platform iOS & Android development",
-      "Native device API integration (Camera, GPS)",
-      "Offline-first architecture & sync",
-      "Push notification strategies",
-      "App Store & Google Play deployment"
+      "Cross-platform iOS & Android engineering",
+      "Native device APIs (Biometrics, Camera, GPS)",
+      "Offline-first architecture & real-time sync",
+      "WhatsApp OTP & push notification workflows",
+      "App Store & Google Play compliance & launch"
     ],
-    accent: "brand-green",
+    textClass: "text-brand-green",
+    bgClass: "bg-brand-green/10",
+    spotlight: "hsl(var(--brand-green) / 0.14)",
     reversed: true
   },
   {
     id: "cloud-infra",
+    slug: "cloud",
     title: "Cloud Infrastructure & DevOps",
-    subtitle: "Resilient, auto-scaling architecture for mission-critical applications.",
-    description: "A great application is nothing without a robust foundation. We design, provision, and manage production-grade cloud infrastructure on AWS, DigitalOcean, and GCP. Our DevOps approach ensures automated testing, continuous integration, and zero-downtime deployments. We monitor your systems 24/7 so you never have to worry about scalability or security breaches.",
+    subtitle: "Resilient, auto-scaling architecture for mission-critical apps.",
+    description: "We design, provision, and manage production-grade cloud infrastructure on AWS, Google Cloud, and DigitalOcean. Automated CI/CD pipelines, containerization, and real-time telemetry keep your systems fast and available 24/7.",
     icon: Server,
+    image: "/images/cloud-datacenter.jpg",
+    imageAlt: "Enterprise cloud server corridor",
+    metric: "99.98% Verified Uptime",
+    brands: ["aws", "google", "github", "slack"] as BrandKey[],
     features: [
-      "AWS / GCP Architecture Design",
+      "AWS / GCP Multi-Region Architecture",
       "Docker Containerization & Kubernetes",
-      "Automated CI/CD Pipelines",
-      "Database High Availability & Backups",
-      "Real-time Monitoring & Alerting"
+      "Zero-Downtime CI/CD Pipelines",
+      "Automated Database Backups & Failover",
+      "24/7 Real-time Telemetry & Slack Alerts"
     ],
-    accent: "primary",
+    textClass: "text-primary",
+    bgClass: "bg-primary/10",
+    spotlight: "hsl(var(--primary) / 0.14)",
     reversed: false
   },
   {
     id: "growth",
-    title: "Growth Automation & Meta Ads",
-    subtitle: "Data-driven marketing engines that convert traffic into revenue.",
-    description: "Building the product is only half the battle. Our growth engineering team leverages data analytics, WhatsApp Business API automation, and highly targeted Meta ad campaigns to drive measurable ROI. We build automated funnels that capture leads, nurture them through conversational AI, and convert them seamlessly via integrated payment gateways like Razorpay and Stripe.",
+    slug: "growth",
+    title: "Growth Automation, Meta & WhatsApp",
+    subtitle: "Engineering-led funnels that turn traffic into predictable revenue.",
+    description: "Our growth engineering team connects official WhatsApp Business API automation, Facebook & Instagram Meta Conversion API tracking, and seamless Razorpay/Stripe checkout flows to maximize attribution accuracy and customer lifetime value.",
     icon: Megaphone,
+    image: "/images/growth-analytics-team.jpg",
+    imageAlt: "Growth engineers analyzing conversion performance on laptop",
+    metric: "+34% Avg Conversion Lift",
+    brands: ["whatsapp", "meta", "facebook", "instagram"] as BrandKey[],
     features: [
-      "WhatsApp Business API integrations",
-      "Automated customer support bots",
-      "High-ROAS Facebook & Instagram campaigns",
-      "E-commerce funnel optimization",
-      "Custom analytics & attribution dashboards"
+      "Official WhatsApp Business API automation",
+      "Server-side Meta CAPI & Facebook Lead sync",
+      "Instagram DM & comment funnel automation",
+      "Automated Razorpay & Stripe billing flows",
+      "Custom attribution & revenue dashboards"
     ],
-    accent: "brand-red",
+    textClass: "text-brand-red",
+    bgClass: "bg-brand-red/10",
+    spotlight: "hsl(var(--brand-red) / 0.14)",
     reversed: true
   },
   {
     id: "custom-software",
-    title: "Custom Software (CRM & Billing)",
-    subtitle: "Tailor-made internal tools to automate and scale your operations.",
-    description: "Off-the-shelf software forces you to adapt your business to its limitations. We build custom Enterprise Resource Planning (ERP) systems, Customer Relationship Managers (CRM), and complex automated billing engines designed specifically around your unique workflows. Stop using spreadsheets and start operating with precision software.",
+    slug: "custom",
+    title: "Custom Software (CRM, Billing & ERP)",
+    subtitle: "Tailor-made internal platforms built around your exact operations.",
+    description: "Stop forcing your team into off-the-shelf software limitations. We engineer custom CRMs, automated GST/subscription billing engines, Gmail & Workspace workflows, and attendance/HR portals that eliminate manual spreadsheets.",
     icon: Database,
+    image: "/images/enterprise-operations.jpg",
+    imageAlt: "Operations team reviewing custom CRM and billing software",
+    metric: "-64% Manual Ops Time",
+    brands: ["gmail", "hubspot", "whatsapp", "stripe"] as BrandKey[],
     features: [
-      "Automated Subscription Billing Engines",
-      "Custom CRM & Lead Management tools",
-      "Multi-tenant SaaS Architecture",
-      "Legacy System Migration & Modernization",
-      "API Development for 3rd Party Integrations"
+      "Automated Subscription & Tax Billing Engines",
+      "Custom CRM, Gmail & WhatsApp Sync",
+      "Role-Based Access Control (RBAC) Security",
+      "Legacy Data Migration & Modernization",
+      "REST & GraphQL APIs for 3rd-Party Sync"
     ],
-    accent: "brand-green",
+    textClass: "text-brand-green",
+    bgClass: "bg-brand-green/10",
+    spotlight: "hsl(var(--brand-green) / 0.14)",
     reversed: false
   }
 ]
@@ -98,119 +139,107 @@ const detailedServices = [
 <template>
   <div class="overflow-hidden">
     <!-- Hero Header -->
-    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-surface overflow-hidden">
-      <div class="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-5"></div>
-      <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-      
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 bg-surface border-b border-border overflow-hidden">
+      <div class="absolute inset-0 grid-blueprint grid-blueprint-fade opacity-60 pointer-events-none"></div>
+      <div class="absolute top-0 right-0 w-[560px] h-[560px] bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
       <div class="container relative z-10 text-center max-w-4xl mx-auto animate-fade-up">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-primary text-sm font-medium mb-6">
-          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border bg-card text-primary text-xs font-semibold mb-6 shadow-soft">
+          <span class="size-2 rounded-full bg-brand-green animate-pulse"></span>
           Comprehensive Capabilities
         </div>
-        <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tighter mb-6 leading-tight">
-          Engineering solutions that <br class="hidden md:block"/>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-brand-red to-brand-green">drive absolute growth.</span>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.05]">
+          Engineering solutions that <br class="hidden md:block" />
+          <span class="text-gradient-brand">drive measurable growth.</span>
         </h1>
-        <p class="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-          From the first line of code to the thousandth daily active user, we handle the entire technical lifecycle of your digital products.
+        <p class="text-base sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          From day-one architecture to your hundred-thousandth active user, we handle the complete engineering lifecycle with senior precision.
         </p>
       </div>
     </section>
 
     <!-- Detailed Service Sections -->
-    <div class="flex flex-col gap-0">
-      <section 
-        v-for="(service, index) in detailedServices" 
+    <div class="flex flex-col">
+      <section
+        v-for="(service, index) in detailedServices"
         :key="service.id"
         :id="service.id"
         :class="[
-          'relative py-24 lg:py-32',
-          index % 2 !== 0 ? 'bg-surface-muted/30 border-y border-border' : 'bg-background'
+          'relative py-16 sm:py-20 lg:py-28',
+          index % 2 !== 0 ? 'bg-surface border-y border-border' : 'bg-background'
         ]"
       >
         <div class="container">
-          <div :class="['grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center', service.reversed ? '' : '']">
-            
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <!-- Content Side -->
-            <SiteReveal :animation="service.reversed ? 'fade-right' : 'fade-left'" :class="['flex flex-col', service.reversed ? 'lg:order-2' : 'lg:order-1']">
+            <SiteReveal
+              :animation="service.reversed ? 'fade-right' : 'fade-left'"
+              :class="['flex flex-col', service.reversed ? 'lg:order-2' : 'lg:order-1']"
+            >
               <div>
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-secondary mb-8 shadow-soft relative group">
-                  <div :class="['absolute inset-0 bg-' + service.accent + '/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500']"></div>
-                  <component :is="service.icon" :class="['w-8 h-8 text-' + service.accent]" />
+                <div :class="['inline-flex items-center justify-center size-13 sm:size-14 rounded-2xl mb-5 shadow-soft', service.bgClass]">
+                  <component :is="service.icon" :class="['size-6 sm:size-7', service.textClass]" />
                 </div>
-                
-                <h2 class="font-display text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-3">
                   {{ service.title }}
                 </h2>
-                <p class="text-xl font-medium text-muted-foreground mb-6">
+                <p class="text-base sm:text-lg font-medium text-foreground/85 mb-4">
                   {{ service.subtitle }}
                 </p>
-                <p class="text-lg text-muted-foreground leading-relaxed mb-8">
+                <p class="text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed mb-6">
                   {{ service.description }}
                 </p>
-                
-                <div class="space-y-4 mb-10">
+
+                <!-- Real Software Icons for this Service -->
+                <div class="flex flex-wrap items-center gap-2 mb-6">
+                  <span class="text-xs font-semibold text-muted-foreground mr-1">Key ecosystems:</span>
+                  <div
+                    v-for="brand in service.brands"
+                    :key="brand"
+                    class="size-8 rounded-xl border border-border bg-card flex items-center justify-center p-1.5 shadow-soft"
+                  >
+                    <SiteBrandIcon :name="brand" size-class="size-4" />
+                  </div>
+                </div>
+
+                <div class="space-y-3 mb-8">
                   <div v-for="feat in service.features" :key="feat" class="flex items-start gap-3">
-                    <CheckCircle2 :class="['w-6 h-6 shrink-0 mt-0.5 text-' + service.accent]" />
-                    <span class="text-foreground font-medium">{{ feat }}</span>
+                    <CheckCircle2 :class="['size-5 shrink-0 mt-0.5', service.textClass]" />
+                    <span class="text-foreground/90 font-medium text-sm sm:text-base">{{ feat }}</span>
                   </div>
                 </div>
-                
-                <div>
-                  <NuxtLink :to="'/services/' + service.id.split('-')[0]" :class="['inline-flex items-center font-semibold transition-colors hover:text-' + service.accent, 'text-' + service.accent]">
-                    View Detailed Service
-                    <ArrowRight class="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
-                  </NuxtLink>
-                </div>
+
+                <NuxtLink
+                  :to="`/services/${service.slug}`"
+                  :class="['group inline-flex items-center justify-center sm:justify-start gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-bold shadow-soft hover:border-primary/40 transition-all', service.textClass]"
+                >
+                  Explore Details &amp; Pricing
+                  <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+                </NuxtLink>
               </div>
             </SiteReveal>
 
-            <!-- Visual Abstract Side -->
-            <SiteReveal :animation="service.reversed ? 'fade-left' : 'fade-right'" :class="['relative h-[500px] rounded-3xl border border-border bg-card shadow-elegant overflow-hidden group', service.reversed ? 'lg:order-1' : 'lg:order-2']">
-              <!-- Animated Background Gradient -->
-              <div :class="['absolute -inset-20 bg-gradient-to-tr opacity-20 blur-3xl transition-transform duration-1000 group-hover:scale-110', 
-                service.accent === 'primary' ? 'from-primary via-blue-400 to-transparent' : 
-                service.accent === 'brand-red' ? 'from-brand-red via-orange-400 to-transparent' : 
-                'from-brand-green via-emerald-400 to-transparent'
-              ]"></div>
-              
-              <!-- Abstract Wireframe Graphic -->
-              <div class="absolute inset-0 grid-blueprint opacity-20"></div>
-              
-              <!-- Floating UI Elements -->
-              <div class="absolute inset-0 flex items-center justify-center">
-                <div class="relative w-full max-w-sm">
-                  <div class="absolute inset-0 bg-background/50 backdrop-blur-sm rounded-xl border border-border"></div>
-                  <div class="relative p-6 flex flex-col gap-4 animate-float">
-                    <div class="flex items-center gap-3 border-b border-border pb-4">
-                      <div class="w-3 h-3 rounded-full bg-brand-red"></div>
-                      <div class="w-3 h-3 rounded-full bg-amber-400"></div>
-                      <div class="w-3 h-3 rounded-full bg-brand-green"></div>
-                      <div class="ml-auto w-24 h-2 bg-secondary rounded-full"></div>
-                    </div>
-                    <div class="space-y-3">
-                      <div class="flex items-center gap-3">
-                        <Code2 class="w-5 h-5 text-muted-foreground" />
-                        <div class="flex-1 h-3 bg-secondary rounded-full"></div>
-                      </div>
-                      <div class="flex items-center gap-3">
-                        <LayoutTemplate class="w-5 h-5 text-muted-foreground" />
-                        <div class="w-3/4 h-3 bg-secondary rounded-full"></div>
-                      </div>
-                      <div class="flex items-center gap-3">
-                        <Database class="w-5 h-5 text-muted-foreground" />
-                        <div class="w-1/2 h-3 bg-secondary rounded-full"></div>
-                      </div>
-                    </div>
-                    <div class="mt-4 pt-4 border-t border-border flex justify-between items-center">
-                      <div class="w-16 h-8 bg-secondary rounded-md"></div>
-                      <div :class="['w-24 h-8 rounded-md', 'bg-' + service.accent]"></div>
-                    </div>
+            <!-- Real Photography Showcase Side -->
+            <SiteReveal
+              :animation="service.reversed ? 'fade-left' : 'fade-right'"
+              :class="[service.reversed ? 'lg:order-1' : 'lg:order-2']"
+            >
+              <SiteSpotlightCard :spotlight-color="service.spotlight" class="p-2.5 shadow-elegant">
+                <div class="relative overflow-hidden rounded-xl aspect-[16/11]">
+                  <img
+                    :src="service.image"
+                    :alt="service.imageAlt"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-transparent" />
+                  <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold text-foreground shadow-soft">
+                    <ShieldCheck class="size-4 text-brand-green" />
+                    {{ service.metric }}
                   </div>
                 </div>
-              </div>
+              </SiteSpotlightCard>
             </SiteReveal>
-
           </div>
         </div>
       </section>
@@ -218,13 +247,14 @@ const detailedServices = [
 
     <!-- CTA Section -->
     <SiteReveal animation="fade-up">
-      <section class="py-24 bg-primary text-primary-foreground text-center relative overflow-hidden">
-        <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-10 mix-blend-overlay"></div>
+      <section class="py-16 sm:py-20 lg:py-24 bg-primary text-primary-foreground text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-dot-grid opacity-20"></div>
         <div class="container relative z-10 max-w-3xl mx-auto">
-          <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Ready to scale your digital presence?</h2>
-          <p class="text-xl opacity-90 mb-10">We bring the engineering firepower so you can focus on leading your market.</p>
-          <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-md text-lg font-semibold bg-background text-primary hover:bg-surface transition-colors h-14 px-8 py-4 shadow-lg hover:-translate-y-1 duration-300">
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-5 tracking-tight">Ready to scale your digital presence?</h2>
+          <p class="text-base sm:text-xl opacity-90 mb-9">Partner directly with senior engineers who care about speed, clean code, and your bottom line.</p>
+          <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-full text-base font-bold bg-background text-primary hover:bg-surface transition-all h-13 px-9 py-3.5 shadow-elegant hover:-translate-y-0.5">
             Start a Conversation
+            <ArrowRight class="ml-2 size-4" />
           </NuxtLink>
         </div>
       </section>

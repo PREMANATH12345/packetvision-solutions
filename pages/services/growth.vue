@@ -1,131 +1,138 @@
 <script setup lang="ts">
-import { Megaphone, CheckCircle2, ArrowRight, Code2, LayoutTemplate, Database, Zap, Shield, Monitor, LineChart, MessageSquare } from "lucide-vue-next";
+import { Megaphone, CheckCircle2, ArrowRight, ShieldCheck } from "lucide-vue-next";
+import type { BrandKey } from "~/components/site/BrandIcon.vue";
+
+useSeoMeta({
+  title: 'WhatsApp, Meta, Facebook & Instagram Growth Automation | PacketVision',
+  description: 'Connect official WhatsApp Business API, Meta Conversion API (CAPI), Facebook Lead Ads, Instagram Graph automation, and Razorpay/Stripe checkout.',
+  ogTitle: 'Growth Automation, WhatsApp & Meta Integrations — PacketVision',
+  ogImage: '/images/growth-analytics-team.jpg',
+})
 
 useHead({
-  title: 'Growth Automation & Meta Ads — PacketVision'
+  link: [{ rel: 'canonical', href: 'https://packetvision.solutions/services/growth' }]
 })
+
+const growthIntegrations: { name: string; icon: BrandKey; role: string }[] = [
+  { name: "WhatsApp Business API", icon: "whatsapp", role: "Automated OTPs, order alerts & AI support bots" },
+  { name: "Meta Conversion API", icon: "meta", role: "Server-side conversion tracking with zero signal loss" },
+  { name: "Facebook Lead Ads", icon: "facebook", role: "Instant webhook sync straight into your CRM" },
+  { name: "Instagram Graph", icon: "instagram", role: "Automated DM replies & story funnel triggers" },
+  { name: "Razorpay & Stripe", icon: "razorpay", role: "One-tap UPI & card checkout attribution" },
+  { name: "Gmail Notifications", icon: "gmail", role: "Automated follow-up & invoice dispatch" },
+]
 </script>
 
 <template>
   <div class="overflow-hidden">
-    <!-- Hero Header -->
-    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-surface overflow-hidden">
-      <div class="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-5"></div>
-      <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-      
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 bg-surface border-b border-border overflow-hidden">
+      <div class="absolute inset-0 grid-blueprint grid-blueprint-fade opacity-60 pointer-events-none"></div>
+      <div class="absolute top-0 right-0 w-[560px] h-[560px] bg-brand-red/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
       <div class="container relative z-10 text-center max-w-4xl mx-auto animate-fade-up">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-secondary mb-8 shadow-soft text-brand-red">
-          <Megaphone class="w-8 h-8" />
+        <div class="inline-flex items-center justify-center size-16 rounded-2xl bg-brand-red/10 mb-7 shadow-soft text-brand-red">
+          <Megaphone class="size-8" />
         </div>
-        <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tighter mb-6 leading-tight">
-          Growth <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-orange-400">Automation</span> & Meta Ads
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.05]">
+          Growth <span class="text-gradient-brand">Automation</span> &amp; Meta APIs
         </h1>
-        <p class="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-          Data-driven marketing engines that convert traffic into revenue. We build automated funnels that turn visitors into loyal customers.
+        <p class="text-base sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
+          Engineering-backed acquisition funnels connecting official WhatsApp Business API, Facebook &amp; Instagram Meta CAPI, and frictionless checkout flows.
         </p>
+
+        <!-- Real Brand Ecosystem Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <div
+            v-for="b in growthIntegrations"
+            :key="b.name"
+            class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-semibold shadow-soft"
+          >
+            <SiteBrandIcon :name="b.icon" size-class="size-4" />
+            <span>{{ b.name }}</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Deep Dive Section -->
-    <section class="py-24 bg-background">
+    <section class="py-16 sm:py-20 lg:py-24 bg-background">
       <div class="container">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
           <SiteReveal animation="fade-left">
             <div>
-              <h2 class="font-display text-4xl font-bold mb-6">Marketing backed by engineering.</h2>
-              <p class="text-lg text-muted-foreground leading-relaxed mb-8">
-                Building the product is only half the battle. Our growth engineering team leverages data analytics, WhatsApp Business API automation, and highly targeted Meta ad campaigns to drive measurable ROI.
+              <span class="inline-flex items-center rounded-full bg-brand-red/10 text-brand-red px-3.5 py-1 text-xs font-semibold mb-3">
+                Revenue Engineering
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mb-5">Marketing backed by real API engineering.</h2>
+              <p class="text-base sm:text-lg text-muted-foreground leading-relaxed mb-7">
+                Building the product is half the journey. Our growth engineers wire WhatsApp Business APIs, server-side Meta CAPI attribution, Gmail automations, and streamlined Razorpay/Stripe payments directly into your backend.
               </p>
               <div class="space-y-4">
                 <div class="flex items-start gap-3">
-                  <CheckCircle2 class="w-6 h-6 text-brand-red shrink-0 mt-0.5" />
+                  <CheckCircle2 class="size-5 text-brand-red shrink-0 mt-1" />
                   <div>
-                    <h4 class="font-bold">WhatsApp Business Automation</h4>
-                    <p class="text-muted-foreground text-sm">Automated customer support and lead nurturing via the WhatsApp API.</p>
+                    <h4 class="font-bold">Official WhatsApp Business API</h4>
+                    <p class="text-muted-foreground text-sm">Instant automated lead capture, transactional order alerts, and conversational AI triage.</p>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
-                  <CheckCircle2 class="w-6 h-6 text-brand-red shrink-0 mt-0.5" />
+                  <CheckCircle2 class="size-5 text-brand-red shrink-0 mt-1" />
                   <div>
-                    <h4 class="font-bold">High-ROAS Meta Ads</h4>
-                    <p class="text-muted-foreground text-sm">Data-driven Facebook and Instagram campaigns that scale with your budget.</p>
+                    <h4 class="font-bold">Server-Side Meta CAPI (Facebook &amp; Instagram)</h4>
+                    <p class="text-muted-foreground text-sm">Accurate conversion attribution across iOS and Android without browser pixel drop-off.</p>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
-                  <CheckCircle2 class="w-6 h-6 text-brand-red shrink-0 mt-0.5" />
+                  <CheckCircle2 class="size-5 text-brand-red shrink-0 mt-1" />
                   <div>
-                    <h4 class="font-bold">Payment Gateway Integration</h4>
-                    <p class="text-muted-foreground text-sm">Seamless checkout experiences with Razorpay, Stripe, and more.</p>
+                    <h4 class="font-bold">Razorpay, Stripe &amp; Gmail Sync</h4>
+                    <p class="text-muted-foreground text-sm">Seamless checkout webhooks paired with automated Gmail receipts and CRM updates.</p>
                   </div>
                 </div>
               </div>
             </div>
           </SiteReveal>
-          
+
           <SiteReveal animation="fade-right">
-            <div class="relative h-[500px] rounded-3xl border border-border bg-card shadow-elegant overflow-hidden">
-               <div class="absolute inset-0 bg-gradient-to-tr from-brand-red/20 via-orange-400/10 to-transparent"></div>
-               <div class="absolute inset-0 grid-blueprint opacity-20"></div>
-               <div class="absolute inset-0 flex items-center justify-center p-8">
-                  <div class="w-full max-w-sm bg-background border border-border rounded-2xl shadow-2xl p-6 animate-float">
-                     <div class="flex items-center justify-between mb-8">
-                        <h4 class="font-bold">Conversion Rate</h4>
-                        <span class="text-brand-green font-bold text-xl">+24.5%</span>
-                     </div>
-                     <div class="h-32 flex items-end gap-2">
-                        <div class="flex-1 bg-brand-red/10 h-[40%] rounded-t-md"></div>
-                        <div class="flex-1 bg-brand-red/20 h-[60%] rounded-t-md"></div>
-                        <div class="flex-1 bg-brand-red/30 h-[50%] rounded-t-md"></div>
-                        <div class="flex-1 bg-brand-red/50 h-[80%] rounded-t-md"></div>
-                        <div class="flex-1 bg-brand-red h-[100%] rounded-t-md"></div>
-                     </div>
-                     <div class="mt-8 flex gap-4">
-                        <div class="p-3 bg-secondary rounded-lg flex-1 text-center">
-                           <LineChart class="w-5 h-5 mx-auto mb-1 text-brand-red" />
-                           <span class="text-[10px] uppercase font-bold">Analytics</span>
-                        </div>
-                        <div class="p-3 bg-secondary rounded-lg flex-1 text-center">
-                           <MessageSquare class="w-5 h-5 mx-auto mb-1 text-primary" />
-                           <span class="text-[10px] uppercase font-bold">WhatsApp</span>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
+            <SiteSpotlightCard spotlight-color="hsl(var(--brand-red) / 0.14)" class="p-2.5 shadow-elegant">
+              <div class="relative rounded-2xl overflow-hidden aspect-[16/10]">
+                <img
+                  src="/images/growth-analytics-team.jpg"
+                  alt="Growth team analyzing conversion analytics on laptop"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                <div class="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 backdrop-blur-md px-4 py-2 text-xs font-bold text-foreground">
+                  <ShieldCheck class="size-4 text-brand-green" />
+                  +34% Average Funnel Lift
+                </div>
+              </div>
+            </SiteSpotlightCard>
           </SiteReveal>
+        </div>
+
+        <!-- Integration Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <SiteSpotlightCard v-for="item in growthIntegrations" :key="item.name" class="p-6 flex items-start gap-4">
+            <div class="size-12 rounded-2xl border border-border bg-surface flex items-center justify-center p-2.5 shrink-0">
+              <SiteBrandIcon :name="item.icon" size-class="size-7" />
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-base mb-1">{{ item.name }}</h3>
+              <p class="text-xs sm:text-sm text-muted-foreground leading-relaxed">{{ item.role }}</p>
+            </div>
+          </SiteSpotlightCard>
         </div>
       </div>
     </section>
 
-    <!-- Pricing -->
-    <SiteReveal animation="fade-up">
-      <section class="py-24 bg-background">
-        <div class="container max-w-4xl text-center">
-          <h2 class="font-display text-4xl font-bold tracking-tighter mb-8">Investment & Strategy</h2>
-          <div class="p-12 rounded-[2rem] border-2 border-dashed border-border bg-surface-muted relative overflow-hidden group">
-             <div class="relative z-10">
-                <Megaphone class="size-16 text-brand-red mx-auto mb-6 opacity-40 group-hover:opacity-100 transition-opacity" />
-                <h3 class="text-3xl font-bold mb-4">Based on Requirement</h3>
-                <p class="text-muted-foreground text-lg max-w-xl mx-auto mb-10">
-                   Marketing automation and growth strategies are highly customized to your industry and scale. We offer flexible performance-based and fixed-fee models based on your specific growth targets.
-                </p>
-                <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-full text-lg font-bold bg-primary text-primary-foreground h-14 px-10 shadow-brand hover:-translate-y-1 transition-all">
-                   Consult Our Growth Team
-                </NuxtLink>
-             </div>
-          </div>
-        </div>
-      </section>
-    </SiteReveal>
-
-    <!-- CTA -->
-    <section class="py-24 text-center">
-       <div class="container">
-          <h2 class="font-display text-4xl font-bold mb-6">Ready to scale your business?</h2>
-          <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-md text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-8 py-4 shadow-lg hover:-translate-y-1 duration-300">
-             Start Your Growth Engine <ArrowRight class="ml-2 w-5 h-5" />
-          </NuxtLink>
-       </div>
+    <section class="py-16 sm:py-20 bg-surface border-t border-border text-center">
+      <div class="container max-w-3xl">
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-4 tracking-tight">Ready to automate your growth?</h2>
+        <p class="text-muted-foreground text-base sm:text-lg mb-8">Connect WhatsApp, Meta, Facebook, Instagram, and Gmail cleanly into one revenue engine.</p>
+        <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-full text-base font-bold bg-primary text-primary-foreground hover:bg-primary/90 h-13 px-9 py-3.5 shadow-brand hover:-translate-y-0.5 transition-all">
+          Start Your Growth Engine <ArrowRight class="ml-2 size-4" />
+        </NuxtLink>
+      </div>
     </section>
   </div>
 </template>

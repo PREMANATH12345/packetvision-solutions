@@ -1,151 +1,118 @@
 <script setup lang="ts">
-import { Server, CheckCircle2, ArrowRight, Code2, LayoutTemplate, Database, Zap, Shield, Monitor, Lock, Cpu } from "lucide-vue-next";
+import { Server, CheckCircle2, ArrowRight, ShieldCheck } from "lucide-vue-next";
+import type { BrandKey } from "~/components/site/BrandIcon.vue";
+
+useSeoMeta({
+  title: 'Cloud Infrastructure & DevOps (AWS & GCP) | PacketVision',
+  description: 'Resilient AWS, Google Cloud, Docker, and automated CI/CD infrastructure with 99.98% uptime and Slack/GitHub deployment alerts.',
+  ogTitle: 'Cloud Infrastructure & DevOps — PacketVision',
+  ogImage: '/images/cloud-datacenter.jpg',
+})
 
 useHead({
-  title: 'Cloud Infrastructure & DevOps — PacketVision'
+  link: [{ rel: 'canonical', href: 'https://packetvision.solutions/services/cloud' }]
 })
+
+const cloudBrands: { name: string; icon: BrandKey }[] = [
+  { name: "Amazon Web Services", icon: "aws" },
+  { name: "Google Cloud", icon: "google" },
+  { name: "GitHub Actions", icon: "github" },
+  { name: "Slack Telemetry", icon: "slack" },
+]
 </script>
 
 <template>
   <div class="overflow-hidden">
-    <!-- Hero Header -->
-    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-surface overflow-hidden">
-      <div class="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-5"></div>
-      <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-      
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 bg-surface border-b border-border overflow-hidden">
+      <div class="absolute inset-0 grid-blueprint grid-blueprint-fade opacity-60 pointer-events-none"></div>
+      <div class="absolute top-0 right-0 w-[560px] h-[560px] bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
       <div class="container relative z-10 text-center max-w-4xl mx-auto animate-fade-up">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-secondary mb-8 shadow-soft text-primary">
-          <Server class="w-8 h-8" />
+        <div class="inline-flex items-center justify-center size-16 rounded-2xl bg-primary/10 mb-7 shadow-soft text-primary">
+          <Server class="size-8" />
         </div>
-        <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tighter mb-6 leading-tight">
-          Cloud <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">Infrastructure</span> & DevOps
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.05]">
+          Cloud <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-brand-green">Infrastructure</span> &amp; DevOps
         </h1>
-        <p class="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-          Resilient, auto-scaling architecture for mission-critical applications. We build the engine that powers your digital growth.
+        <p class="text-base sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
+          Resilient, auto-scaling cloud architecture and automated CI/CD pipelines engineered for mission-critical availability.
         </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <div v-for="b in cloudBrands" :key="b.name" class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-semibold shadow-soft">
+            <SiteBrandIcon :name="b.icon" size-class="size-4" />
+            <span>{{ b.name }}</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Deep Dive Section -->
-    <section class="py-24 bg-background">
+    <section class="py-16 sm:py-20 lg:py-24 bg-background">
       <div class="container">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <SiteReveal animation="fade-left">
             <div>
-              <h2 class="font-display text-4xl font-bold mb-6">Built for reliability.</h2>
-              <p class="text-lg text-muted-foreground leading-relaxed mb-8">
-                A great application is nothing without a robust foundation. We design, provision, and manage production-grade cloud infrastructure on AWS, DigitalOcean, and GCP. Our DevOps approach ensures automated testing and continuous integration.
+              <span class="inline-flex items-center rounded-full bg-primary/10 text-primary px-3.5 py-1 text-xs font-semibold mb-3">
+                Zero-Downtime Ops
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mb-5">Built for reliability.</h2>
+              <p class="text-base sm:text-lg text-muted-foreground leading-relaxed mb-7">
+                We provision, harden, and automate production infrastructure across AWS, Google Cloud, and DigitalOcean—keeping deployments repeatable and downtime near zero.
               </p>
               <div class="space-y-4">
                 <div class="flex items-start gap-3">
-                  <CheckCircle2 class="w-6 h-6 text-primary shrink-0 mt-0.5" />
+                  <CheckCircle2 class="size-5 text-primary shrink-0 mt-1" />
                   <div>
                     <h4 class="font-bold">AWS / GCP Architecture Design</h4>
-                    <p class="text-muted-foreground text-sm">Scalable, multi-region setups for maximum availability.</p>
+                    <p class="text-muted-foreground text-sm">Multi-region VPCs, load balancers, and automated failover.</p>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
-                  <CheckCircle2 class="w-6 h-6 text-primary shrink-0 mt-0.5" />
+                  <CheckCircle2 class="size-5 text-primary shrink-0 mt-1" />
                   <div>
-                    <h4 class="font-bold">Docker & Kubernetes</h4>
-                    <p class="text-muted-foreground text-sm">Containerization for consistent environments across dev, staging, and prod.</p>
+                    <h4 class="font-bold">Docker &amp; Kubernetes</h4>
+                    <p class="text-muted-foreground text-sm">Consistent containerized builds across development, staging, and production.</p>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
-                  <CheckCircle2 class="w-6 h-6 text-primary shrink-0 mt-0.5" />
+                  <CheckCircle2 class="size-5 text-primary shrink-0 mt-1" />
                   <div>
-                    <h4 class="font-bold">CI/CD Pipelines</h4>
-                    <p class="text-muted-foreground text-sm">Automated deployment pipelines for zero-downtime shipping.</p>
+                    <h4 class="font-bold">Automated CI/CD &amp; Slack Alerts</h4>
+                    <p class="text-muted-foreground text-sm">Zero-downtime GitHub Actions releases, automated DB snapshots, and 24/7 telemetry.</p>
                   </div>
                 </div>
               </div>
             </div>
           </SiteReveal>
-          
+
           <SiteReveal animation="fade-right">
-            <div class="relative h-[500px] rounded-3xl border border-border bg-card shadow-elegant overflow-hidden">
-               <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 via-blue-400/10 to-transparent"></div>
-               <div class="absolute inset-0 grid-blueprint opacity-20"></div>
-               <div class="absolute inset-0 flex items-center justify-center">
-                  <div class="grid grid-cols-2 gap-4 animate-float">
-                     <div class="size-24 bg-background border border-border rounded-xl flex items-center justify-center shadow-lg">
-                        <Cpu class="w-10 h-10 text-primary" />
-                     </div>
-                     <div class="size-24 bg-background border border-border rounded-xl flex items-center justify-center shadow-lg translate-y-8">
-                        <Database class="w-10 h-10 text-brand-green" />
-                     </div>
-                     <div class="size-24 bg-background border border-border rounded-xl flex items-center justify-center shadow-lg -translate-y-4">
-                        <Shield class="w-10 h-10 text-brand-red" />
-                     </div>
-                     <div class="size-24 bg-background border border-border rounded-xl flex items-center justify-center shadow-lg translate-y-4">
-                        <Lock class="w-10 h-10 text-amber-400" />
-                     </div>
-                  </div>
-               </div>
-            </div>
+            <SiteSpotlightCard class="p-2.5 shadow-elegant">
+              <div class="relative rounded-2xl overflow-hidden aspect-[16/10]">
+                <img
+                  src="/images/cloud-datacenter.jpg"
+                  alt="Modern enterprise cloud server infrastructure"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                <div class="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 backdrop-blur-md px-4 py-2 text-xs font-bold text-foreground">
+                  <ShieldCheck class="size-4 text-brand-green" />
+                  99.98% Uptime SLA
+                </div>
+              </div>
+            </SiteSpotlightCard>
           </SiteReveal>
         </div>
       </div>
     </section>
 
-    <!-- Technical Partners -->
-    <SiteReveal animation="scale">
-      <section class="py-24 bg-surface border-y border-border">
-        <div class="container text-center">
-          <h3 class="font-display text-3xl font-bold mb-12">Cloud Technologies</h3>
-          <div class="flex flex-wrap justify-center gap-8 md:gap-16">
-             <div class="flex flex-col items-center gap-2">
-                <div class="size-16 rounded-full bg-card border border-border flex items-center justify-center shadow-soft">
-                   <span class="font-bold text-xl">AWS</span>
-                </div>
-                <span class="text-sm text-muted-foreground">Amazon Web Services</span>
-             </div>
-             <div class="flex flex-col items-center gap-2">
-                <div class="size-16 rounded-full bg-card border border-border flex items-center justify-center shadow-soft">
-                   <span class="font-bold text-xl">DO</span>
-                </div>
-                <span class="text-sm text-muted-foreground">Digital Ocean</span>
-             </div>
-             <div class="flex flex-col items-center gap-2">
-                <div class="size-16 rounded-full bg-card border border-border flex items-center justify-center shadow-soft">
-                   <span class="font-bold text-xl">GC</span>
-                </div>
-                <span class="text-sm text-muted-foreground">Google Cloud</span>
-             </div>
-          </div>
-        </div>
-      </section>
-    </SiteReveal>
-
-    <!-- Pricing -->
-    <SiteReveal animation="fade-up">
-      <section class="py-24 bg-background">
-        <div class="container max-w-4xl text-center">
-          <h2 class="font-display text-4xl font-bold tracking-tighter mb-8">Infrastructure Pricing</h2>
-          <div class="p-12 rounded-[2rem] border-2 border-dashed border-border bg-surface-muted relative overflow-hidden group">
-             <div class="relative z-10">
-                <Server class="size-16 text-primary mx-auto mb-6 opacity-40 group-hover:opacity-100 transition-opacity" />
-                <h3 class="text-3xl font-bold mb-4">Based on Requirement</h3>
-                <p class="text-muted-foreground text-lg max-w-xl mx-auto mb-10">
-                   Cloud setups are tailored to your application's traffic and reliability needs. We provide custom quotes based on server resources, maintenance requirements, and scaling complexity.
-                </p>
-                <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-full text-lg font-bold bg-primary text-primary-foreground h-14 px-10 shadow-brand hover:-translate-y-1 transition-all">
-                   Request Infrastructure Quote
-                </NuxtLink>
-             </div>
-          </div>
-        </div>
-      </section>
-    </SiteReveal>
-
-    <!-- CTA -->
-    <section class="py-24 text-center">
-       <div class="container">
-          <h2 class="font-display text-4xl font-bold mb-6">Need a scalable cloud infrastructure?</h2>
-          <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-md text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-8 py-4 shadow-lg hover:-translate-y-1 duration-300">
-             Consult Our DevOps Team <ArrowRight class="ml-2 w-5 h-5" />
-          </NuxtLink>
-       </div>
+    <section class="py-16 sm:py-20 bg-surface border-t border-border text-center">
+      <div class="container max-w-3xl">
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-4 tracking-tight">Need scalable cloud infrastructure?</h2>
+        <p class="text-muted-foreground text-base sm:text-lg mb-8">We right-size your servers for speed, security, and predictable cloud spend.</p>
+        <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-full text-base font-bold bg-primary text-primary-foreground hover:bg-primary/90 h-13 px-9 py-3.5 shadow-brand hover:-translate-y-0.5 transition-all">
+          Consult Our DevOps Team <ArrowRight class="ml-2 size-4" />
+        </NuxtLink>
+      </div>
     </section>
   </div>
 </template>

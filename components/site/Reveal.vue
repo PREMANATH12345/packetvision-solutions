@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps<{
   animation?: 'fade-up' | 'fade-left' | 'fade-right' | 'scale'
@@ -8,23 +8,28 @@ const props = defineProps<{
 
 const target = ref<HTMLElement | null>(null)
 const isVisible = ref(false)
+let observer: IntersectionObserver | null = null
 
 onMounted(() => {
-  const observer = new IntersectionObserver((entries) => {
+  observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         isVisible.value = true
-        observer.unobserve(entry.target)
+        observer?.unobserve(entry.target)
       }
     })
   }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.08,
+    rootMargin: '0px 0px -40px 0px'
   })
 
   if (target.value) {
     observer.observe(target.value)
   }
+})
+
+onUnmounted(() => {
+  observer?.disconnect()
 })
 
 const getRevealClass = () => {

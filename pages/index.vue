@@ -1,411 +1,854 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { 
-  X, Smartphone, Globe, ArrowRight, Database, 
-  Zap, Shield, Clock, LineChart, Code2, Users,
-  MessageSquare, Search, Play, Layers, Rocket,
-  ChevronDown, ChevronUp, Check
+import {
+  X,
+  Smartphone,
+  Globe,
+  ArrowRight,
+  Database,
+  Shield,
+  Clock,
+  LineChart,
+  Code2,
+  MessageSquare,
+  Search,
+  Play,
+  Layers,
+  Rocket,
+  ChevronDown,
+  Star,
+  CheckCircle2,
+  Cloud,
+  Quote,
+  ArrowUpRight,
+  Zap,
+  Sparkles,
 } from 'lucide-vue-next'
 import Hero from '~/components/site/Hero.vue'
 import Stats from '~/components/site/Stats.vue'
+import type { BrandKey } from '~/components/site/BrandIcon.vue'
+
+useSeoMeta({
+  title: 'PacketVision — Android & iOS Apps, Enterprise Web & Custom Software',
+  description: 'PacketVision builds native Android & iOS apps, enterprise web platforms, custom CRM & billing software, and WhatsApp, Meta, Facebook, and Gmail integrations.',
+  ogTitle: 'PacketVision — Android & iOS Apps, Enterprise Web & Custom Software',
+  ogDescription: 'Senior-led software engineering studio crafting mobile apps, SaaS platforms, custom CRM/ERP software, and official Meta, WhatsApp & Gmail integrations.',
+  ogImage: '/images/hero-team-product.jpg',
+  twitterCard: 'summary_large_image',
+})
 
 useHead({
-  title: 'PacketVision — Android & iOS Apps and Enterprise Web Platforms',
-  meta: [
+  link: [{ rel: 'canonical', href: 'https://packetvision.solutions/' }],
+  script: [
     {
-      name: 'description',
-      content: 'PacketVision builds high-performance Android & iOS applications, enterprise web platforms, and custom software like CRM, Billing, and Attendance systems.'
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ProfessionalService',
+        name: 'PacketVision Solutions',
+        url: 'https://packetvision.solutions',
+        image: 'https://packetvision.solutions/images/hero-team-product.jpg',
+        description: 'Android & iOS mobile app development, enterprise web platforms, custom CRM & billing software, and WhatsApp, Meta, Facebook, and Gmail integrations.',
+        areaServed: 'Global',
+        serviceType: ['Mobile App Development', 'Enterprise Web Development', 'Custom CRM & Billing Software', 'WhatsApp & Meta API Integration', 'Cloud DevOps']
+      })
     }
   ]
 })
 
-// Modal Logic
 const showModal = ref(false)
 
 onMounted(() => {
-  // Show popup after 5 seconds
-  setTimeout(() => {
-    showModal.value = true
-  }, 5000)
+  const dismissed = sessionStorage.getItem('pv-modal-dismissed')
+  if (!dismissed) {
+    setTimeout(() => {
+      showModal.value = true
+    }, 6000)
+  }
 })
 
 const closeModal = () => {
   showModal.value = false
+  if (typeof sessionStorage !== 'undefined') {
+    sessionStorage.setItem('pv-modal-dismissed', '1')
+  }
 }
 
-// FAQ Logic
-const activeFaq = ref<number | null>(null)
+const activeFaq = ref<number | null>(0)
 const faqs = [
   {
     q: "How long does it take to build a custom application?",
-    a: "Timeline varies by complexity. A typical MVP (Minimum Viable Product) takes between 6-10 weeks. Enterprise platforms may take 4-6 months of focused engineering."
+    a: "A focused MVP typically launches in 4–8 weeks, while multi-tenant enterprise platforms take 8–16 weeks—with live Friday staging builds starting from week one."
+  },
+  {
+    q: "Can you integrate WhatsApp, Meta, Facebook, and Gmail into our software?",
+    a: "Yes. We implement official WhatsApp Business API notifications and bots, Facebook Lead Ads & Meta CAPI sync, Instagram Graph automations, and Gmail / Google Workspace email & calendar workflows."
   },
   {
     q: "Will I own the source code after the project is complete?",
-    a: "Absolutely. Once the final payment is settled, 100% ownership of the source code and intellectual property is transferred to you."
+    a: "100% yes. Upon completion, full ownership of the GitHub repository, cloud infrastructure scripts, and intellectual property transfers directly to your company."
   },
   {
     q: "Do you provide post-launch maintenance and support?",
-    a: "Yes, we offer ongoing maintenance retainers to ensure your software stays updated, secure, and compatible with new OS versions (Android/iOS)."
-  },
-  {
-    q: "Can you integrate with my existing CRM or database?",
-    a: "We are experts at API integrations. We can connect your new software to almost any modern platform, including Salesforce, HubSpot, or legacy SQL databases."
+    a: "Yes. We offer predictable monthly retainers covering Android & iOS OS updates, server monitoring, security patches, and ongoing feature sprints."
   }
 ]
 
-// Process Steps
-const processSteps = [
+const realWorldSolutions = [
   {
-    title: "Discovery & Requirements",
-    desc: "We dive deep into your business logic, user personas, and core objectives to gather every technical detail.",
-    icon: MessageSquare,
-    color: "text-primary"
+    title: "Retail, D2C & Hospitality POS",
+    category: "Commerce & Billing",
+    metric: "68% Faster Order & Billing",
+    image: "/images/retail-pos-app.jpg",
+    imageAlt: "Retail business owner holding tablet running live order and billing app",
+    desc: "Mobile ordering apps, tablet billing counters, UPI/Razorpay checkout, and instant WhatsApp digital receipts.",
+    brands: ["android", "apple", "razorpay", "whatsapp"] as BrandKey[],
+    link: "/services/mobile",
   },
   {
-    title: "R&D & Architecture",
-    desc: "Our architects design the engine. We select the right stack and plan for high-scale database performance.",
+    title: "Omnichannel CRM & Support Desk",
+    category: "Sales & Messaging",
+    metric: "2x Faster Lead Response",
+    image: "/images/crm-messaging-desk.jpg",
+    imageAlt: "Specialist managing WhatsApp, Meta, and Gmail CRM threads on laptop",
+    desc: "Unify Facebook Lead Ads, Instagram DMs, WhatsApp Business chats, and Gmail customer threads in one workspace.",
+    brands: ["whatsapp", "meta", "facebook", "gmail"] as BrandKey[],
+    link: "/services/growth",
+  },
+  {
+    title: "SaaS & Product MVP Engineering",
+    category: "Founders & Startups",
+    metric: "4–8 Week Production Launch",
+    image: "/images/hero-team-product.jpg",
+    imageAlt: "Developers and designers shipping SaaS web and mobile products",
+    desc: "Go from architecture to revenue-ready SaaS web platforms and native mobile apps with weekly Friday builds.",
+    brands: ["google", "stripe", "aws", "github"] as BrandKey[],
+    link: "/services/web",
+  },
+]
+
+const studioGallery = [
+  {
+    title: "Senior Product Sprints",
+    subtitle: "Collaborative architecture & code reviews",
+    image: "/images/studio-collaboration.jpg",
+    alt: "Senior engineers collaborating in studio",
+  },
+  {
+    title: "Executive SaaS Interfaces",
+    subtitle: "Sub-second dashboards built with Vue & Nuxt",
+    image: "/images/web-platform-workspace.jpg",
+    alt: "Modern SaaS analytics dashboard workstation",
+  },
+  {
+    title: "Automated Enterprise Ops",
+    subtitle: "Bespoke CRM, GST billing & HR portals",
+    image: "/images/enterprise-operations.jpg",
+    alt: "Operations team reviewing billing and CRM metrics",
+  },
+  {
+    title: "Resilient Cloud Systems",
+    subtitle: "99.98% uptime AWS & GCP infrastructure",
+    image: "/images/cloud-datacenter.jpg",
+    alt: "Clean modern cloud server corridor",
+  },
+]
+
+const processSteps = [
+  {
+    title: "Discovery & Scope",
+    desc: "We map your business logic, user flows, and integrations into a crystal-clear specification.",
+    icon: MessageSquare,
+    color: "text-primary",
+    bg: "bg-primary/10",
+  },
+  {
+    title: "Architecture & R&D",
+    desc: "Senior architects design your database schema, API contracts, and scalable cloud stack.",
     icon: Search,
-    color: "text-brand-red"
+    color: "text-brand-red",
+    bg: "bg-brand-red/10",
   },
   {
     title: "Interactive Prototype",
-    desc: "We build a functional demo so you can see the UX/UI and core flow before we commit to full-scale engineering.",
+    desc: "Test a clickable UX/UI demo early so every screen feels effortless before engineering scale-up.",
     icon: Play,
-    color: "text-amber-500"
+    color: "text-amber-500",
+    bg: "bg-amber-500/10",
   },
   {
-    title: "Sprint-Based Development",
-    desc: "We ship code every week. You get a staging link every Friday to review actual progress stage-by-stage.",
+    title: "Friday Sprint Drops",
+    desc: "Every Friday you receive a live staging link to review shipped features and give rapid feedback.",
     icon: Layers,
-    color: "text-brand-green"
+    color: "text-brand-green",
+    bg: "bg-brand-green/10",
   },
   {
-    title: "Full Project Launch",
-    desc: "Final QA, penetration testing, and a coordinated high-scale launch on App Stores or Cloud Infrastructure.",
+    title: "Verified Launch",
+    desc: "Automated QA, security hardening, and zero-downtime release to App Stores or Cloud.",
     icon: Rocket,
-    color: "text-primary"
+    color: "text-primary",
+    bg: "bg-primary/10",
   }
 ]
 
-// Tech Stack
+const testimonials = [
+  {
+    name: "Arjun Mehta",
+    role: "Founder, FinFlow Pay",
+    avatar: "/images/client-1.jpg",
+    metric: "4.9★ Play Store Launch",
+    quote: "PacketVision took our mobile fintech concept from wireframes to a live Android & iOS release in 7 weeks. Every Friday staging drop worked like clockwork.",
+  },
+  {
+    name: "Elena Vance",
+    role: "VP of Product, ScaleGrid SaaS",
+    avatar: "/images/client-2.jpg",
+    metric: "99/100 Core Web Vitals",
+    quote: "Unlike agencies that pass work to juniors, we worked directly with Premanath and Nanthakumar in Slack. Our Nuxt web platform cut page load times by 72%.",
+  },
+  {
+    name: "David Chen",
+    role: "CTO, Nexus Logistics",
+    avatar: "/images/client-3.jpg",
+    metric: "-64% Billing Ops Time",
+    quote: "They replaced four disconnected spreadsheets with one custom CRM, automated billing, and WhatsApp dispatch engine. Our team saves 30+ hours every week.",
+  },
+]
+
 const techStack = [
-  "Nuxt.js", "Vue 3", "Node.js", "TypeScript", "Flutter", 
-  "React Native", "PostgreSQL", "AWS", "Docker", "Python"
+  "Nuxt 3", "Vue 3", "React & Next.js", "TypeScript", "Flutter",
+  "React Native", "Node.js", "PostgreSQL", "AWS", "Docker", "Python", "Razorpay"
 ]
 </script>
 
 <template>
   <div class="relative">
     <Hero />
-    
-    <!-- What We Do Section -->
-    <SiteReveal animation="fade-up">
-      <section class="py-24 bg-surface border-y border-border relative overflow-hidden">
-        <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03]"></div>
-        <div class="container relative z-10">
-          <div class="text-center max-w-3xl mx-auto mb-16 animate-fade-up">
-            <div class="font-mono text-xs uppercase tracking-widest text-brand-red mb-3">
-              // Our Core Expertise
+
+    <!-- Bento Core Expertise Section -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-background relative overflow-hidden">
+      <div class="absolute inset-0 bg-dot-grid opacity-30 pointer-events-none"></div>
+      <div class="container relative z-10">
+        <SiteReveal animation="fade-up">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-14">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center rounded-full bg-brand-red/10 text-brand-red px-3.5 py-1 text-xs font-semibold mb-3">
+                Core Capabilities
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+                Everything your business needs to <span class="text-brand-green">scale digitally.</span>
+              </h2>
             </div>
-            <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tighter mb-4">
-              Everything your business needs to <span class="text-brand-green">scale digitally.</span>
+            <NuxtLink
+              to="/services"
+              class="group inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors w-fit"
+            >
+              View all capabilities
+              <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+            </NuxtLink>
+          </div>
+        </SiteReveal>
+
+        <!-- Adaptive Bento Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          <!-- Card 1: Mobile Apps -->
+          <SiteReveal animation="fade-up" :delay="50" class="lg:col-span-7">
+            <SiteSpotlightCard class="h-full flex flex-col">
+              <div class="relative h-56 sm:h-68 lg:h-72 overflow-hidden border-b border-border">
+                <img
+                  src="/images/mobile-app-showcase.jpg"
+                  alt="Native Android and iOS mobile app in hand"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
+                <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 backdrop-blur-md px-3 py-1.5 text-xs font-semibold text-primary shadow-soft">
+                  <Smartphone class="size-3.5" />
+                  Android &amp; iOS
+                </div>
+                <div class="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-background/90 backdrop-blur-md border border-border px-2.5 py-1 shadow-soft">
+                  <SiteBrandIcon name="android" size-class="size-4" />
+                  <SiteBrandIcon name="apple" size-class="size-4" />
+                </div>
+              </div>
+              <div class="p-6 sm:p-8 flex flex-col flex-1">
+                <h3 class="font-display text-xl sm:text-2xl font-bold mb-2.5">Native Android &amp; iOS Applications</h3>
+                <p class="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
+                  Smooth 60fps mobile apps engineered with React Native, Flutter, Swift, and Kotlin—complete with biometric auth, UPI/Razorpay checkout, and App Store publishing.
+                </p>
+                <NuxtLink to="/services/mobile" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
+                  Explore Mobile Engineering
+                  <ArrowUpRight class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </NuxtLink>
+              </div>
+            </SiteSpotlightCard>
+          </SiteReveal>
+
+          <!-- Card 2: Web Platforms -->
+          <SiteReveal animation="fade-up" :delay="120" class="lg:col-span-5">
+            <SiteSpotlightCard spotlight-color="hsl(var(--brand-red) / 0.14)" class="h-full flex flex-col">
+              <div class="relative h-56 sm:h-68 lg:h-72 overflow-hidden border-b border-border">
+                <img
+                  src="/images/web-platform-workspace.jpg"
+                  alt="Enterprise SaaS web platform workspace"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
+                <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 backdrop-blur-md px-3 py-1.5 text-xs font-semibold text-brand-red shadow-soft">
+                  <Globe class="size-3.5" />
+                  Vue • Nuxt • React
+                </div>
+                <div class="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-background/90 backdrop-blur-md border border-border px-2.5 py-1 shadow-soft">
+                  <SiteBrandIcon name="google" size-class="size-4" />
+                  <SiteBrandIcon name="stripe" size-class="size-4" />
+                </div>
+              </div>
+              <div class="p-6 sm:p-8 flex flex-col flex-1">
+                <h3 class="font-display text-xl sm:text-2xl font-bold mb-2.5">Enterprise Web Platforms</h3>
+                <p class="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
+                  SEO-first SaaS dashboards, customer portals, and modern commerce architectures built for sub-second load times.
+                </p>
+                <NuxtLink to="/services/web" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-brand-red hover:underline">
+                  Explore Web Platforms
+                  <ArrowUpRight class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </NuxtLink>
+              </div>
+            </SiteSpotlightCard>
+          </SiteReveal>
+
+          <!-- Card 3: Custom Software -->
+          <SiteReveal animation="fade-up" :delay="180" class="lg:col-span-5">
+            <SiteSpotlightCard spotlight-color="hsl(var(--brand-green) / 0.14)" class="h-full flex flex-col">
+              <div class="relative h-56 sm:h-60 overflow-hidden border-b border-border">
+                <img
+                  src="/images/enterprise-operations.jpg"
+                  alt="Operations team reviewing custom CRM and billing software"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
+                <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 backdrop-blur-md px-3 py-1.5 text-xs font-semibold text-brand-green shadow-soft">
+                  <Database class="size-3.5" />
+                  CRM • Billing • ERP
+                </div>
+                <div class="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-background/90 backdrop-blur-md border border-border px-2.5 py-1 shadow-soft">
+                  <SiteBrandIcon name="gmail" size-class="size-4" />
+                  <SiteBrandIcon name="hubspot" size-class="size-4" />
+                  <SiteBrandIcon name="razorpay" size-class="size-4" />
+                </div>
+              </div>
+              <div class="p-6 sm:p-8 flex flex-col flex-1">
+                <h3 class="font-display text-xl sm:text-2xl font-bold mb-2.5">Custom Business Software</h3>
+                <p class="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
+                  Purpose-built CRM, automated GST billing, Gmail dispatch, and HR attendance systems crafted around your exact internal workflow.
+                </p>
+                <NuxtLink to="/services/custom" class="mt-auto inline-flex items-center gap-2 text-sm font-bold text-brand-green hover:underline">
+                  Explore Custom Software
+                  <ArrowUpRight class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </NuxtLink>
+              </div>
+            </SiteSpotlightCard>
+          </SiteReveal>
+
+          <!-- Card 4: Cloud, Meta & WhatsApp Growth -->
+          <SiteReveal animation="fade-up" :delay="240" class="lg:col-span-7">
+            <SiteSpotlightCard class="h-full flex flex-col">
+              <div class="relative h-56 sm:h-60 overflow-hidden border-b border-border">
+                <img
+                  src="/images/cloud-datacenter.jpg"
+                  alt="Modern enterprise cloud infrastructure"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
+                <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 backdrop-blur-md px-3 py-1.5 text-xs font-semibold text-primary shadow-soft">
+                  <Cloud class="size-3.5" />
+                  AWS • WhatsApp • Meta APIs
+                </div>
+                <div class="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-background/90 backdrop-blur-md border border-border px-2.5 py-1 shadow-soft">
+                  <SiteBrandIcon name="whatsapp" size-class="size-4" />
+                  <SiteBrandIcon name="meta" size-class="size-4" />
+                  <SiteBrandIcon name="facebook" size-class="size-4" />
+                  <SiteBrandIcon name="aws" size-class="size-4" />
+                </div>
+              </div>
+              <div class="p-6 sm:p-8 flex flex-col flex-1">
+                <h3 class="font-display text-xl sm:text-2xl font-bold mb-2.5">Cloud Infrastructure, AI &amp; Meta Growth APIs</h3>
+                <p class="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
+                  Zero-downtime AWS &amp; GCP deployments, LLM workflows, official WhatsApp Business automation, and Facebook/Instagram Meta CAPI conversion tracking.
+                </p>
+                <div class="mt-auto flex flex-wrap gap-5">
+                  <NuxtLink to="/services/cloud" class="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline">
+                    Cloud &amp; DevOps <ArrowUpRight class="size-4" />
+                  </NuxtLink>
+                  <NuxtLink to="/services/growth" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-red hover:underline">
+                    WhatsApp &amp; Meta Growth <ArrowUpRight class="size-4" />
+                  </NuxtLink>
+                </div>
+              </div>
+            </SiteSpotlightCard>
+          </SiteReveal>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Real-World Solutions in Action (Lifestyle & Client Business Photo Showcase) -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-surface border-t border-border relative overflow-hidden">
+      <div class="container">
+        <SiteReveal animation="fade-up">
+          <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-primary/10 text-primary px-3.5 py-1 text-xs font-semibold mb-3">
+              <Sparkles class="size-3.5" />
+              Real Businesses. Real Impact.
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
+              Software built for <span class="text-primary">real teams in the field.</span>
             </h2>
-            <p class="text-lg text-muted-foreground">
-              We don't just build software. We engineer revenue-generating ecosystems for ambitious companies. Here is how we help you win:
+            <p class="text-base sm:text-lg text-muted-foreground">
+              See how our mobile apps, POS billing systems, and WhatsApp + Meta + Gmail automations power everyday operations.
             </p>
           </div>
+        </SiteReveal>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            <!-- Android Apps Card -->
-            <div class="group bg-card border border-border p-8 rounded-2xl shadow-soft hover-lift transition-all duration-500 hover:border-primary/50 relative overflow-hidden flex flex-col">
-              <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
-                <Smartphone class="w-32 h-32 text-primary" />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <SiteReveal v-for="(sol, i) in realWorldSolutions" :key="sol.title" animation="fade-up" :delay="i * 90">
+            <SiteSpotlightCard class="h-full flex flex-col">
+              <div class="relative h-60 sm:h-64 overflow-hidden border-b border-border">
+                <img
+                  :src="sol.image"
+                  :alt="sol.imageAlt"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-transparent" />
+                <div class="absolute top-3.5 left-3.5 rounded-full bg-background/90 backdrop-blur-md border border-border px-3 py-1 text-[11px] font-bold text-foreground">
+                  {{ sol.category }}
+                </div>
+                <div class="absolute bottom-3.5 left-3.5 rounded-full bg-brand-green/95 text-white px-3 py-1 text-[11px] font-bold shadow-soft">
+                  {{ sol.metric }}
+                </div>
               </div>
-              <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary">
-                <Smartphone class="w-7 h-7" />
-              </div>
-              <h3 class="font-display text-2xl font-bold mb-3">Native Android & iOS Apps</h3>
-              <p class="text-muted-foreground leading-relaxed mb-6">
-                We design and develop high-performance mobile applications for both Android and Apple devices. From sleek UI/UX to complex backend API integrations, we handle the entire Google Play and App Store lifecycle.
-              </p>
-              <NuxtLink to="/services/mobile" class="inline-flex items-center text-primary font-semibold hover:underline mt-auto">
-                Explore Mobile Development <ArrowRight class="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </NuxtLink>
-            </div>
 
-            <!-- Web Platforms Card -->
-            <div class="group bg-card border border-border p-8 rounded-2xl shadow-soft hover-lift transition-all duration-500 hover:border-brand-red/50 relative overflow-hidden flex flex-col">
-              <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
-                <Globe class="w-32 h-32 text-brand-red" />
-              </div>
-              <div class="w-14 h-14 bg-brand-red/10 rounded-xl flex items-center justify-center mb-6 text-brand-red">
-                <Globe class="w-7 h-7" />
-              </div>
-              <h3 class="font-display text-2xl font-bold mb-3">Enterprise Web Platforms</h3>
-              <p class="text-muted-foreground leading-relaxed mb-6">
-                Corporate websites, SaaS dashboards, and highly scalable E-commerce systems. We utilize modern frameworks (Vue, Nuxt, React) to deliver ultra-fast, SEO-optimized web experiences that convert.
-              </p>
-              <NuxtLink to="/services/web" class="inline-flex items-center text-brand-red font-semibold hover:underline mt-auto">
-                Explore Web Development <ArrowRight class="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </NuxtLink>
-            </div>
+              <div class="p-6 flex flex-col flex-1">
+                <h3 class="font-display text-xl font-bold mb-2">{{ sol.title }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">{{ sol.desc }}</p>
 
-            <!-- Custom Software Card -->
-            <div class="group bg-card border border-border p-8 rounded-2xl shadow-soft hover-lift transition-all duration-500 hover:border-brand-green/50 relative overflow-hidden flex flex-col">
-              <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
-                <Database class="w-32 h-32 text-brand-green" />
+                <div class="flex items-center justify-between pt-4 border-t border-border/70">
+                  <div class="flex items-center gap-1.5">
+                    <div
+                      v-for="b in sol.brands"
+                      :key="b"
+                      class="size-7 rounded-lg border border-border bg-surface flex items-center justify-center p-1"
+                    >
+                      <SiteBrandIcon :name="b" size-class="size-4" />
+                    </div>
+                  </div>
+                  <NuxtLink :to="sol.link" class="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+                    Learn more <ArrowUpRight class="size-3.5" />
+                  </NuxtLink>
+                </div>
               </div>
-              <div class="w-14 h-14 bg-brand-green/10 rounded-xl flex items-center justify-center mb-6 text-brand-green">
-                <Database class="w-7 h-7" />
-              </div>
-              <h3 class="font-display text-2xl font-bold mb-3">Custom Software (Like CRM, Billing & Others)</h3>
-              <p class="text-muted-foreground leading-relaxed mb-6">
-                Stop using off-the-shelf software that doesn't fit your workflow. We build custom ERPs, CRM systems, automated billing engines, and attendance management platforms perfectly tailored to your business operations.
-              </p>
-              <NuxtLink to="/services/custom" class="inline-flex items-center text-brand-green font-semibold hover:underline mt-auto">
-                Explore Custom Software <ArrowRight class="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </NuxtLink>
-            </div>
-          </div>
+            </SiteSpotlightCard>
+          </SiteReveal>
         </div>
-      </section>
-    </SiteReveal>    <!-- Detailed "Why Choose Us" Section -->
-    <section class="py-24 bg-background border-b border-border relative">
+      </div>
+    </section>
+
+    <!-- Engineering Trust Section -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-background border-t border-border relative overflow-hidden">
       <div class="container max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <SiteReveal animation="fade-left">
-            <div>
-              <h2 class="font-display text-4xl font-bold tracking-tighter mb-6">
-                Why partner with PacketVision?
-              </h2>
-              <p class="text-lg text-muted-foreground leading-relaxed mb-8">
-                We are not just another outsourced dev shop. We act as your fractional CTO and dedicated engineering team. We don't write cheap code—we build secure, scalable infrastructure that handles millions of requests without breaking a sweat.
-              </p>
-              
-              <div class="space-y-6">
-                <div class="flex items-start gap-4">
-                  <div class="w-12 h-12 bg-amber-400/10 rounded-lg flex items-center justify-center shrink-0">
-                    <Zap class="w-6 h-6 text-amber-500" />
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <SiteReveal animation="fade-left" class="lg:col-span-6">
+            <div class="relative">
+              <div class="absolute -inset-4 bg-gradient-to-tr from-primary/15 via-transparent to-brand-green/15 rounded-3xl blur-2xl"></div>
+              <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-border shadow-elegant bg-card p-2">
+                <img
+                  src="/images/studio-collaboration.jpg"
+                  alt="PacketVision senior engineers collaborating with product founders"
+                  class="w-full rounded-xl sm:rounded-2xl aspect-[16/11] object-cover"
+                />
+              </div>
+
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:left-6 sm:right-6 rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-4 shadow-elegant flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <div class="size-10 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                    <Shield class="size-5" />
                   </div>
                   <div>
-                    <h4 class="font-bold text-lg mb-1">Ruthless Performance</h4>
-                    <p class="text-muted-foreground">Every app and site we build is heavily optimized for sub-second load times. Speed directly equals higher conversion rates.</p>
+                    <div class="font-display font-bold text-sm">Senior-Only Delivery Guarantee</div>
+                    <div class="text-xs text-muted-foreground">Zero junior handoffs • Direct Slack &amp; Git access</div>
                   </div>
                 </div>
-                <div class="flex items-start gap-4">
-                  <div class="w-12 h-12 bg-brand-green/10 rounded-lg flex items-center justify-center shrink-0">
-                    <Shield class="w-6 h-6 text-brand-green" />
-                  </div>
-                  <div>
-                    <h4 class="font-bold text-lg mb-1">Bank-Grade Security</h4>
-                    <p class="text-muted-foreground">We implement best-practice authentication, encrypted databases, and robust APIs to ensure your customer data is bulletproof.</p>
-                  </div>
-                </div>
-                <div class="flex items-start gap-4">
-                  <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
-                    <Clock class="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 class="font-bold text-lg mb-1">Transparent Timelines</h4>
-                    <p class="text-muted-foreground">We operate on strict weekly sprints. You will receive a staging link every Friday to see actual progress and provide feedback.</p>
-                  </div>
-                </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-brand-green/10 text-brand-green px-3 py-1 text-[11px] font-bold uppercase">
+                  <span class="size-1.5 rounded-full bg-brand-green animate-pulse"></span>
+                  Verified
+                </span>
               </div>
             </div>
           </SiteReveal>
 
-          <SiteReveal animation="fade-right">
-            <div class="relative">
-               <div class="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-brand-green/10 rounded-3xl blur-2xl"></div>
-               <div class="relative bg-surface-muted border border-border p-8 rounded-3xl shadow-elegant">
-                  <div class="flex items-center gap-4 mb-8 pb-8 border-b border-border">
-                    <div class="w-16 h-16 bg-card border border-border rounded-xl flex items-center justify-center shadow-sm">
-                      <Code2 class="w-8 h-8 text-foreground" />
-                    </div>
-                    <div>
-                      <h3 class="font-display font-bold text-xl">Clean Architecture</h3>
-                      <p class="text-sm text-muted-foreground">Maintainable codebases</p>
-                    </div>
+          <SiteReveal animation="fade-right" class="lg:col-span-6">
+            <div>
+              <span class="inline-flex items-center rounded-full bg-primary/10 text-primary px-3.5 py-1 text-xs font-semibold mb-3">
+                Built For Trust
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+                Why ambitious teams partner with PacketVision.
+              </h2>
+              <p class="text-base sm:text-lg text-muted-foreground leading-relaxed mb-7">
+                We operate like your fractional CTO and dedicated engineering squad—writing clean, documented software built to handle real customer demand.
+              </p>
+
+              <div class="space-y-4">
+                <div class="flex items-start gap-4 p-4 rounded-2xl border border-border bg-card/90 hover:border-primary/40 transition-colors">
+                  <div class="size-11 bg-amber-500/10 rounded-xl flex items-center justify-center shrink-0">
+                    <Zap class="size-5 text-amber-500" />
                   </div>
-                  <div class="flex items-center gap-4 mb-8 pb-8 border-b border-border">
-                    <div class="w-16 h-16 bg-card border border-border rounded-xl flex items-center justify-center shadow-sm">
-                      <Users class="w-8 h-8 text-foreground" />
-                    </div>
-                    <div>
-                      <h3 class="font-display font-bold text-xl">Direct Communication</h3>
-                      <p class="text-sm text-muted-foreground">Talk directly to engineers</p>
-                    </div>
+                  <div>
+                    <h4 class="font-display font-bold text-base mb-1">Sub-Second Speed</h4>
+                    <p class="text-sm text-muted-foreground">SSR rendering, edge caching, and lean bundles engineered for high Core Web Vitals and conversion lift.</p>
                   </div>
-                  <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 bg-card border border-border rounded-xl flex items-center justify-center shadow-sm">
-                      <LineChart class="w-8 h-8 text-foreground" />
-                    </div>
-                    <div>
-                      <h3 class="font-display font-bold text-xl">Growth Focused</h3>
-                      <p class="text-sm text-muted-foreground">Built to scale your MRR</p>
-                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-2xl border border-border bg-card/90 hover:border-brand-green/40 transition-colors">
+                  <div class="size-11 bg-brand-green/10 rounded-xl flex items-center justify-center shrink-0">
+                    <Code2 class="size-5 text-brand-green" />
                   </div>
-               </div>
+                  <div>
+                    <h4 class="font-display font-bold text-base mb-1">Bank-Grade Security &amp; Clean Architecture</h4>
+                    <p class="text-sm text-muted-foreground">Encrypted databases, strict RBAC, and modular TypeScript codebases your team can scale effortlessly.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-2xl border border-border bg-card/90 hover:border-primary/40 transition-colors">
+                  <div class="size-11 bg-primary/10 rounded-xl flex items-center justify-center shrink-0">
+                    <Clock class="size-5 text-primary" />
+                  </div>
+                  <div>
+                    <h4 class="font-display font-bold text-base mb-1">Weekly Friday Staging Builds</h4>
+                    <p class="text-sm text-muted-foreground">No black-box timelines. Review working builds every single week and iterate with complete clarity.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </SiteReveal>
         </div>
       </div>
-    </section>>
+    </section>
 
-    <SiteReveal animation="scale">
-      <Stats />
-    </SiteReveal>
+    <!-- Animated Stats -->
+    <Stats />
 
-    <!-- Our Process Section -->
-    <section class="py-24 bg-surface border-y border-border overflow-hidden">
-      <div class="container relative z-10">
-        <div class="text-center max-w-3xl mx-auto mb-20">
-          <div class="font-mono text-xs uppercase tracking-widest text-primary mb-3">
-            // The Roadmap
+    <!-- Shiprocket-Inspired Dynamic Interactive Platform Switcher -->
+    <SiteDynamicShowcase />
+
+    <!-- Shiprocket-Inspired Interactive Project & Cost Estimator -->
+    <SiteProjectEstimator />
+
+    <!-- Connected Software Ecosystem (WhatsApp, Meta, Facebook, Gmail, Razorpay, AWS...) -->
+    <SiteBrandEcosystem />
+
+    <!-- Shiprocket-Inspired High-Contrast Scale Telemetry Band -->
+    <SiteScaleBand />
+
+    <!-- NEW SECTION: Inside PacketVision Studio Photo Strip -->
+    <section class="py-16 sm:py-20 bg-background border-b border-border overflow-hidden">
+      <div class="container">
+        <SiteReveal animation="fade-up">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="inline-flex items-center rounded-full bg-brand-green/10 text-brand-green px-3.5 py-1 text-xs font-semibold mb-3">
+                Inside The Studio
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+                Real craft, real infrastructure, real people.
+              </h2>
+            </div>
+            <NuxtLink to="/about" class="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline w-fit">
+              Meet the founders <ArrowRight class="size-4" />
+            </NuxtLink>
           </div>
-          <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tighter mb-4">
-            How we bring your <span class="text-brand-red">vision to life.</span>
-          </h2>
-          <p class="text-lg text-muted-foreground">
-            A battle-tested 5-phase engineering cycle designed for speed and reliability.
-          </p>
-        </div>
+        </SiteReveal>
 
-        <div class="relative max-w-5xl mx-auto">
-          <!-- Connector Line (Desktop) -->
-          <div class="absolute top-1/2 left-0 w-full h-0.5 bg-border -translate-y-1/2 hidden lg:block"></div>
-          
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-            <SiteReveal v-for="(step, i) in processSteps" :key="step.title" animation="fade-up" :delay="i * 100">
-              <div class="relative group">
-                <!-- Step Circle -->
-                <div class="relative z-10 w-16 h-16 bg-card border border-border rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-soft group-hover:border-primary/50 transition-colors duration-500">
-                  <component :is="step.icon" :class="['w-8 h-8', step.color]" />
-                  <div class="absolute -top-3 -right-3 w-7 h-7 bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-lg">0{{ i + 1 }}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <SiteReveal v-for="(pic, idx) in studioGallery" :key="pic.title" animation="fade-up" :delay="idx * 70">
+            <div class="group relative rounded-2xl overflow-hidden border border-border bg-card shadow-soft aspect-[4/3]">
+              <img
+                :src="pic.image"
+                :alt="pic.alt"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+                <div class="font-display font-bold text-sm sm:text-base leading-snug">{{ pic.title }}</div>
+                <div class="text-[11px] sm:text-xs text-white/80 mt-0.5">{{ pic.subtitle }}</div>
+              </div>
+            </div>
+          </SiteReveal>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Client Trust & Testimonials -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-background relative overflow-hidden">
+      <div class="container max-w-6xl mx-auto">
+        <SiteReveal animation="fade-up">
+          <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+            <span class="inline-flex items-center rounded-full bg-brand-green/10 text-brand-green px-3.5 py-1 text-xs font-semibold mb-3">
+              Verified Client Outcomes
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
+              Real results from <span class="text-primary">real leaders.</span>
+            </h2>
+            <p class="text-base sm:text-lg text-muted-foreground">
+              Founders and CTOs trust us with their flagship mobile apps, web platforms, and mission-critical internal software.
+            </p>
+          </div>
+        </SiteReveal>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <SiteReveal v-for="(item, i) in testimonials" :key="item.name" animation="fade-up" :delay="i * 100">
+            <SiteSpotlightCard class="p-6 sm:p-7 h-full flex flex-col">
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-green/10 text-brand-green px-3 py-1 text-xs font-bold">
+                  <LineChart class="size-3.5" />
+                  {{ item.metric }}
+                </span>
+                <Quote class="size-5 text-muted-foreground/30" />
+              </div>
+
+              <div class="flex items-center gap-1 text-amber-500 mb-4">
+                <Star v-for="n in 5" :key="n" class="size-3.5 fill-current" />
+              </div>
+
+              <p class="text-sm sm:text-base text-foreground/90 leading-relaxed mb-7 flex-1">
+                “{{ item.quote }}”
+              </p>
+
+              <div class="flex items-center gap-3.5 pt-5 border-t border-border">
+                <img
+                  :src="item.avatar"
+                  :alt="item.name"
+                  class="size-12 rounded-full object-cover border border-border shrink-0"
+                />
+                <div>
+                  <div class="font-display font-bold text-sm text-foreground">{{ item.name }}</div>
+                  <div class="text-xs text-muted-foreground">{{ item.role }}</div>
                 </div>
-                
-                <div class="text-center">
-                  <h3 class="font-display font-bold text-lg mb-3">{{ step.title }}</h3>
-                  <p class="text-sm text-muted-foreground leading-relaxed">{{ step.desc }}</p>
+              </div>
+            </SiteSpotlightCard>
+          </SiteReveal>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Phase Delivery Engine -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-surface border-y border-border overflow-hidden">
+      <div class="container relative z-10">
+        <SiteReveal animation="fade-up">
+          <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <span class="inline-flex items-center rounded-full bg-primary/10 text-primary px-3.5 py-1 text-xs font-semibold mb-3">
+              5-Phase Delivery
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
+              How we bring your <span class="text-brand-red">vision to life.</span>
+            </h2>
+            <p class="text-base sm:text-lg text-muted-foreground">
+              A calm, predictable cycle engineered for speed, transparency, and zero surprises.
+            </p>
+          </div>
+        </SiteReveal>
+
+        <div class="relative max-w-6xl mx-auto">
+          <div class="hidden lg:block absolute top-12 left-10 right-10 h-px bg-border"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-6">
+            <SiteReveal v-for="(step, i) in processSteps" :key="step.title" animation="fade-up" :delay="i * 90">
+              <div class="group relative rounded-2xl border border-border bg-card p-6 h-full hover-lift transition-all duration-300 hover:border-primary/40">
+                <div class="relative z-10 size-12 rounded-2xl flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110" :class="step.bg">
+                  <component :is="step.icon" :class="['size-6', step.color]" />
                 </div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
+                  Phase 0{{ i + 1 }}
+                </div>
+                <h3 class="font-display font-bold text-lg mb-2">{{ step.title }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">{{ step.desc }}</p>
               </div>
             </SiteReveal>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Tech Stack Section -->
-    <section class="py-24 bg-background border-b border-border overflow-hidden">
-      <div class="container">
-        <div class="text-center mb-12">
-          <h3 class="font-display text-2xl font-bold text-muted-foreground/50 uppercase tracking-widest">Our Trusted Tech Stack</h3>
-        </div>
-        <div class="flex flex-wrap justify-center gap-6 md:gap-12 opacity-40 hover:opacity-100 transition-opacity duration-500">
-          <div v-for="tech in techStack" :key="tech" class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all">
-            <Check class="w-4 h-4 text-primary" />
-            <span class="font-mono text-sm font-bold">{{ tech }}</span>
+          <div class="text-center mt-10 sm:mt-12">
+            <NuxtLink to="/process" class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+              Explore our full delivery roadmap
+              <ArrowRight class="size-4" />
+            </NuxtLink>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="py-24 bg-surface">
-      <div class="container max-w-4xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="font-display text-4xl font-bold tracking-tighter mb-4">Frequently Asked Questions</h2>
-          <p class="text-muted-foreground">Everything you need to know before we start your project.</p>
+    <!-- Tech Stack Strip -->
+    <section class="py-14 bg-background border-b border-border overflow-hidden">
+      <div class="container">
+        <div class="text-center mb-7">
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Battle-Tested Technology Stack</span>
         </div>
+        <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 max-w-4xl mx-auto">
+          <div
+            v-for="tech in techStack"
+            :key="tech"
+            class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-foreground/85 hover:border-primary/50 hover:text-primary transition-all duration-200"
+          >
+            <CheckCircle2 class="size-3.5 text-brand-green" />
+            {{ tech }}
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="space-y-4">
-          <div v-for="(faq, i) in faqs" :key="i" class="bg-card border border-border rounded-2xl overflow-hidden transition-all duration-300">
-            <button 
+    <!-- Smooth FAQ Section -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-surface">
+      <div class="container max-w-3xl mx-auto">
+        <SiteReveal animation="fade-up">
+          <div class="text-center mb-12">
+            <span class="inline-flex items-center rounded-full bg-primary/10 text-primary px-3.5 py-1 text-xs font-semibold mb-3">
+              Quick Answers
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">Frequently Asked Questions</h2>
+            <p class="text-muted-foreground">Everything you need to know before kicking off with our team.</p>
+          </div>
+        </SiteReveal>
+
+        <div class="space-y-3">
+          <div
+            v-for="(faq, i) in faqs"
+            :key="i"
+            class="bg-card border rounded-2xl overflow-hidden transition-all duration-300"
+            :class="activeFaq === i ? 'border-primary/40 shadow-soft' : 'border-border'"
+          >
+            <button
               @click="activeFaq = activeFaq === i ? null : i"
-              class="w-full p-6 text-left flex items-center justify-between hover:bg-secondary/50 transition-colors"
+              class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-secondary/40 transition-colors"
             >
-              <span class="font-bold text-lg">{{ faq.q }}</span>
-              <component :is="activeFaq === i ? ChevronUp : ChevronDown" class="w-5 h-5 text-muted-foreground" />
+              <span class="font-display font-bold text-base sm:text-lg" :class="activeFaq === i ? 'text-primary' : 'text-foreground'">
+                {{ faq.q }}
+              </span>
+              <ChevronDown
+                class="size-5 text-muted-foreground shrink-0 transition-transform duration-300"
+                :class="activeFaq === i ? 'rotate-180 text-primary' : ''"
+              />
             </button>
-            <div 
-              v-show="activeFaq === i"
-              class="px-6 pb-6 text-muted-foreground leading-relaxed animate-fade-in"
+            <div
+              class="grid transition-all duration-300 ease-out"
+              :class="activeFaq === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"
             >
-              {{ faq.a }}
+              <div class="overflow-hidden">
+                <div class="px-5 sm:px-6 pb-6 text-sm sm:text-base text-muted-foreground leading-relaxed border-t border-border/60 pt-4">
+                  {{ faq.a }}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Final CTA Section -->
-    <section class="py-24 bg-background relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-tr from-primary/5 via-transparent to-brand-green/5"></div>
-      <div class="container relative z-10 text-center">
+    <!-- Final CTA Banner -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-background relative overflow-hidden">
+      <div class="container max-w-5xl">
         <SiteReveal animation="scale">
-          <div class="max-w-3xl mx-auto">
-            <h2 class="font-display text-5xl md:text-6xl font-bold tracking-tighter mb-8">
-              Ready to ship your <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-brand-green">next big thing?</span>
-            </h2>
-            <p class="text-xl text-muted-foreground mb-12">
-              Join the ambitious companies scaling their revenue with PacketVision engineering.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <NuxtLink to="/contact" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl text-lg font-bold bg-primary text-primary-foreground h-14 px-10 shadow-brand hover:-translate-y-1 transition-all">
-                Get a Free Consultation
-              </NuxtLink>
-              <NuxtLink to="/services" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl text-lg font-bold border border-border bg-card h-14 px-10 hover:bg-secondary transition-all">
-                Explore Services
-              </NuxtLink>
+          <div class="relative rounded-3xl border border-border bg-card overflow-hidden shadow-elegant">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-7 p-7 sm:p-12 lg:p-14">
+                <span class="inline-flex items-center rounded-full bg-brand-green/10 text-brand-green px-3.5 py-1 text-xs font-semibold mb-4">
+                  Get Started
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-5">
+                  Ready to ship your <span class="text-gradient-brand">next flagship product?</span>
+                </h2>
+                <p class="text-base sm:text-lg text-muted-foreground mb-8 max-w-xl">
+                  Book a free 20-minute architecture &amp; roadmap call with our founders. Clear answers, real timelines, zero sales fluff.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3.5">
+                  <NuxtLink
+                    to="/contact"
+                    class="inline-flex items-center justify-center gap-2 rounded-full text-sm font-bold bg-primary text-primary-foreground h-12 px-8 shadow-brand hover:-translate-y-0.5 transition-all"
+                  >
+                    Get a Free Consultation
+                    <ArrowRight class="size-4" />
+                  </NuxtLink>
+                  <NuxtLink
+                    to="/services"
+                    class="inline-flex items-center justify-center rounded-full text-sm font-semibold border border-border bg-surface h-12 px-8 hover:bg-secondary transition-all"
+                  >
+                    Explore Services
+                  </NuxtLink>
+                </div>
+              </div>
+              <div class="lg:col-span-5 h-56 sm:h-64 lg:h-full min-h-[260px] relative overflow-hidden">
+                <img
+                  src="/images/growth-analytics-team.jpg"
+                  alt="PacketVision team reviewing launch metrics"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-r from-card via-card/30 to-transparent lg:block hidden" />
+              </div>
             </div>
           </div>
         </SiteReveal>
       </div>
     </section>
 
-    <!-- 5 Second Popup Modal -->
+    <!-- Consultation Modal -->
     <Teleport to="body">
       <Transition
-        enter-active-class="transition duration-500 ease-out"
+        enter-active-class="transition duration-400 ease-out"
         enter-from-class="opacity-0 scale-95"
         enter-to-class="opacity-100 scale-100"
-        leave-active-class="transition duration-300 ease-in"
+        leave-active-class="transition duration-250 ease-in"
         leave-from-class="opacity-100 scale-100"
         leave-to-class="opacity-0 scale-95"
       >
         <div v-if="showModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
-          <!-- Backdrop -->
-          <div class="absolute inset-0 bg-background/80 backdrop-blur-sm" @click="closeModal"></div>
-          
-          <!-- Modal Content -->
-          <div class="relative w-full max-w-lg bg-card border border-border shadow-2xl rounded-2xl overflow-hidden animate-fade-up">
-            
-            <!-- Modal Header image / gradient -->
-            <div class="h-32 bg-gradient-to-tr from-primary via-brand-red to-brand-green p-6 flex items-start justify-end relative">
-              <div class="absolute inset-0 grid-blueprint opacity-20"></div>
-              <button @click="closeModal" class="relative z-10 w-8 h-8 flex items-center justify-center rounded-full bg-black/20 text-white hover:bg-black/40 transition-colors" aria-label="Close modal">
-                <X class="w-5 h-5" />
+          <div class="absolute inset-0 bg-background/80 backdrop-blur-md" @click="closeModal"></div>
+
+          <div class="relative w-full max-w-lg bg-card border border-border shadow-elegant rounded-3xl overflow-hidden">
+            <div class="h-40 sm:h-44 relative overflow-hidden">
+              <img
+                src="/images/mobile-app-showcase.jpg"
+                alt="Mobile and web engineering consultation"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-black/30" />
+              <button
+                @click="closeModal"
+                class="absolute top-4 right-4 size-9 flex items-center justify-center rounded-full bg-background/85 backdrop-blur text-foreground hover:bg-background transition-colors"
+                aria-label="Close modal"
+              >
+                <X class="size-4" />
               </button>
-            </div>
-            
-            <!-- Floating Icon -->
-            <div class="absolute top-20 left-8 w-16 h-16 bg-card border-4 border-background rounded-2xl shadow-elegant flex items-center justify-center text-primary">
-              <Smartphone class="w-8 h-8" />
+              <div class="absolute bottom-4 left-6 inline-flex items-center gap-2 rounded-full bg-background/90 backdrop-blur px-3 py-1 text-xs font-semibold text-primary border border-border">
+                <span class="size-2 rounded-full bg-brand-green animate-pulse"></span>
+                Free Architecture Session
+              </div>
             </div>
 
-            <!-- Content -->
-            <div class="p-8 pt-10">
-              <h3 class="font-display text-2xl font-bold tracking-tight mb-2">Ready to launch your App?</h3>
-              <p class="text-muted-foreground mb-6">
-                Get a free technical consultation and architecture roadmap for your mobile application (iOS or Android) idea. No commitment required.
+            <div class="p-6 sm:p-8">
+              <h3 class="font-display text-2xl font-bold tracking-tight mb-2">Planning an App or Platform?</h3>
+              <p class="text-sm sm:text-base text-muted-foreground mb-6 leading-relaxed">
+                Get a complimentary technical roadmap, integration plan (Meta, WhatsApp, Gmail, Payments), and fixed-scope quote.
               </p>
-              
+
               <div class="flex flex-col sm:flex-row gap-3">
-                <NuxtLink to="/contact" @click="closeModal" class="flex-1 inline-flex items-center justify-center rounded-md text-sm font-semibold ring-offset-background transition-colors focus-visible:outline-none bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-4 py-2">
+                <NuxtLink
+                  to="/contact"
+                  @click="closeModal"
+                  class="flex-1 inline-flex items-center justify-center gap-2 rounded-full text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-5 shadow-brand transition-all"
+                >
                   Get a Free Quote
+                  <ArrowRight class="size-4" />
                 </NuxtLink>
-                <button @click="closeModal" class="flex-1 inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none border border-border bg-transparent hover:bg-secondary h-11 px-4 py-2">
+                <button
+                  @click="closeModal"
+                  class="flex-1 inline-flex items-center justify-center rounded-full text-sm font-medium border border-border bg-transparent hover:bg-secondary h-11 px-5 transition-colors"
+                >
                   Maybe Later
                 </button>
               </div>

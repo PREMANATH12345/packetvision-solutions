@@ -1,294 +1,323 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import { ArrowRight, CheckCircle2, Smartphone, Monitor, Database, Globe, Zap, Shield, LayoutTemplate, Brain, ChevronLeft, ChevronRight } from "lucide-vue-next";
+import { useRouter } from "vue-router";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Star,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  BellRing,
+} from "lucide-vue-next";
+import type { BrandKey } from "~/components/site/BrandIcon.vue";
 
-const stacks = ["React", "Vue", "Nuxt", "Swift", "Kotlin", "React Native", "Node.js", "Python", "AWS", "Razorpay"];
-const features = ["Native Android & iOS Apps", "Custom Web Platforms", "End-to-End Delivery"];
+const router = useRouter();
+const quickContact = ref("");
 
-const slides = [
-  {
-    id: 'web',
-    badge: 'Enterprise Web Solutions',
-    title: 'Web',
-    titleSuffix: 'Platforms',
-    highlight: 'text-brand-red',
-    description: 'Custom, scalable web applications built with Vue, Nuxt, and React. Optimized for performance, SEO, and conversion from day one.',
-    cta: 'Build Your Platform',
-    icon: Globe
-  },
-  {
-    id: 'custom',
-    badge: 'Custom Business Software',
-    title: 'Enterprise',
-    titleSuffix: 'Software',
-    highlight: 'text-brand-green',
-    description: 'Tailor-made internal tools to automate and scale your operations. From complex CRM systems to automated billing and attendance tracking.',
-    cta: 'Consult Our Engineers',
-    icon: Database
-  },
-  {
-    id: 'meta',
-    badge: 'Advanced API Integration',
-    title: 'Meta',
-    titleSuffix: 'Integration',
-    highlight: 'text-primary',
-    description: 'Seamless integration with Meta ecosystems. Automate your marketing, social interactions, and data synchronization across Facebook and Instagram.',
-    cta: 'Integrate Now',
-    icon: Zap
-  },
-  {
-    id: 'ai',
-    badge: 'Next-Gen AI Solutions',
-    title: 'AI',
-    titleSuffix: 'Integration',
-    highlight: 'text-brand-green',
-    description: 'Harness the power of Artificial Intelligence. We integrate custom LLMs, predictive analytics, and automated decision-making into your existing platforms.',
-    cta: 'Explore AI Solutions',
-    icon: Brain
-  },
-  {
-    id: 'mobile',
-    badge: 'Premier Mobile Engineering',
-    title: 'Android & iOS',
-    titleSuffix: 'Apps',
-    highlight: 'text-primary',
-    description: 'We turn complex business ideas into stunning cross-platform mobile applications for Android & iOS. High performance, native feel, single codebase.',
-    cta: 'Start Your App Project',
-    icon: Smartphone
-  }
+const handleQuickStart = () => {
+  const val = quickContact.value.trim();
+  router.push(val ? `/contact?contact=${encodeURIComponent(val)}` : "/contact");
+};
+
+const tickerBrands: { name: string; icon: BrandKey }[] = [
+  { name: "WhatsApp Business API", icon: "whatsapp" },
+  { name: "Meta Platforms", icon: "meta" },
+  { name: "Facebook Lead Ads", icon: "facebook" },
+  { name: "Instagram Graph", icon: "instagram" },
+  { name: "Gmail & Workspace", icon: "gmail" },
+  { name: "Google Cloud", icon: "google" },
+  { name: "Android Native", icon: "android" },
+  { name: "Apple iOS", icon: "apple" },
+  { name: "AWS Cloud", icon: "aws" },
+  { name: "Razorpay", icon: "razorpay" },
+  { name: "Stripe Billing", icon: "stripe" },
+  { name: "HubSpot CRM", icon: "hubspot" },
 ];
 
-const currentSlide = ref(0);
-let interval: any;
+const features = [
+  "Native Android & iOS Apps",
+  "Custom CRM & Billing",
+  "100% Source Ownership",
+];
 
-const startInterval = () => {
-  interval = setInterval(() => {
-    currentSlide.value = (currentSlide.value + 1) % slides.length;
-  }, 5000);
-};
+const clientAvatars = [
+  { src: "/images/client-1.jpg", alt: "Arjun Mehta, FinTech Founder" },
+  { src: "/images/client-2.jpg", alt: "Elena Vance, SaaS Product Director" },
+  { src: "/images/client-3.jpg", alt: "David Chen, Enterprise CTO" },
+];
 
-const resetInterval = () => {
-  clearInterval(interval);
-  startInterval();
-};
+const heroSubjects = [
+  {
+    id: "commerce",
+    label: "Mobile & POS",
+    image: "/images/retail-pos-app.jpg",
+    alt: "Business owner using PacketVision custom order and billing tablet app",
+    phoneImage: "/images/mobile-app-showcase.jpg",
+    phoneAlt: "Enterprise analytics mobile app on smartphone",
+    badgeTop: "WhatsApp & Meta Synced",
+    badgeTopSub: "42 leads captured today",
+    badgeBottom: "4.9★ Play & App Store",
+    badgeBottomSub: "60fps Native Delivery",
+  },
+  {
+    id: "studio",
+    label: "Web & SaaS",
+    image: "/images/hero-team-product.jpg",
+    alt: "PacketVision senior product team shipping web and mobile apps",
+    phoneImage: "/images/web-platform-workspace.jpg",
+    phoneAlt: "Enterprise SaaS web platform workstation",
+    badgeTop: "Gmail & Billing Live",
+    badgeTopSub: "Automated GST invoices",
+    badgeBottom: "99 / 100 Core Vitals",
+    badgeBottomSub: "42ms Edge Speed",
+  },
+  {
+    id: "crm",
+    label: "CRM & Growth",
+    image: "/images/crm-messaging-desk.jpg",
+    alt: "Operations specialist managing WhatsApp and Gmail CRM inbox",
+    phoneImage: "/images/enterprise-operations.jpg",
+    phoneAlt: "Enterprise operations and billing dashboard",
+    badgeTop: "Meta CAPI Active",
+    badgeTopSub: "+34% conversion lift",
+    badgeBottom: "99.98% Cloud Uptime",
+    badgeBottomSub: "Weekly Friday Builds",
+  },
+];
 
-const nextSlide = () => {
-  currentSlide.value = (currentSlide.value + 1) % slides.length;
-  resetInterval();
-};
-
-const prevSlide = () => {
-  currentSlide.value = (currentSlide.value - 1 + slides.length) % slides.length;
-  resetInterval();
-};
+const activeSubject = ref(0);
+const isPaused = ref(false);
+let interval: ReturnType<typeof setInterval> | null = null;
 
 onMounted(() => {
-  startInterval();
+  interval = setInterval(() => {
+    if (!isPaused.value) {
+      activeSubject.value = (activeSubject.value + 1) % heroSubjects.length;
+    }
+  }, 5500);
 });
 
 onUnmounted(() => {
-  clearInterval(interval);
+  if (interval) clearInterval(interval);
 });
 </script>
 
 <template>
-  <section id="home" class="relative overflow-hidden">
-    <!-- layered backgrounds -->
-    <div class="absolute inset-0 grid-blueprint grid-blueprint-fade opacity-60 pointer-events-none" />
+  <section id="home" class="relative overflow-hidden pt-20 sm:pt-24 lg:pt-28 bg-background">
+    <!-- Clean Shiprocket/Zoho inspired ambient canvas -->
+    <div class="absolute inset-0 grid-blueprint grid-blueprint-fade opacity-50 pointer-events-none" />
     <div class="absolute inset-0 pointer-events-none" style="background: var(--gradient-radial)" />
-    <div class="absolute -top-32 -left-32 size-[28rem] rounded-full bg-primary/30 aurora animate-blob" />
-    <div class="absolute -top-10 right-0 size-[22rem] rounded-full bg-brand-red/20 aurora animate-blob" style="animation-delay: 4s" />
-    <div class="absolute bottom-0 left-1/3 size-[20rem] rounded-full bg-brand-green/20 aurora animate-blob" style="animation-delay: 8s" />
+    <div class="absolute -top-32 -left-32 size-[22rem] sm:size-[28rem] rounded-full bg-primary/15 aurora animate-blob" />
+    <div class="absolute top-10 right-0 size-[20rem] sm:size-[26rem] rounded-full bg-brand-green/12 aurora animate-blob" style="animation-delay: 4s" />
 
-    <div class="container relative grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center py-20 lg:py-28">
-      <div class="lg:col-span-7 flex flex-col gap-8 min-h-[550px] justify-center">
-        <transition mode="out-in" enter-active-class="transition duration-500 ease-out" enter-from-class="opacity-0 translate-y-4" enter-to-class="opacity-100 translate-y-0" leave-active-class="transition duration-300 ease-in" leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 -translate-y-4">
-          <div :key="currentSlide" class="flex flex-col gap-8">
-            <div class="inline-flex w-fit items-center gap-2.5 rounded-full border border-border bg-background/70 backdrop-blur px-3.5 py-1.5 font-mono text-xs font-medium uppercase tracking-widest text-primary">
-              <span class="relative flex size-2">
-                <span class="absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-60 animate-ping-soft" />
-                <span class="relative inline-flex size-2 rounded-full bg-brand-green" />
-              </span>
-              {{ slides[currentSlide].badge }}
-            </div>
+    <div
+      class="container relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center py-8 sm:py-12 lg:py-16"
+      @mouseenter="isPaused = true"
+      @mouseleave="isPaused = false"
+    >
+      <!-- Left Column: High-Conversion Value Prop + Inline Quick-Start -->
+      <div class="lg:col-span-6 flex flex-col gap-5 sm:gap-6 z-10">
+        <div class="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card/95 backdrop-blur px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-soft">
+          <span class="relative flex size-2">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-65 animate-ping-soft" />
+            <span class="relative inline-flex size-2 rounded-full bg-brand-green" />
+          </span>
+          All-in-One Engineering &amp; Automation Studio
+        </div>
 
-            <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.02] tracking-tighter text-balance">
-              We build <span :class="slides[currentSlide].highlight">{{ slides[currentSlide].title }}</span>
-              <br />
-              and <span class="text-foreground">{{ slides[currentSlide].titleSuffix }}</span>
-              <br />
-              <span class="text-shimmer">that dominate.</span>
-            </h1>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold leading-[1.06] tracking-tight text-balance">
+          Build <span class="text-primary">Mobile Apps</span>,
+          <span class="text-brand-red">Web Platforms</span> &amp;
+          <span class="text-shimmer">Smart Software</span> that scale.
+        </h1>
 
-            <p class="text-lg md:text-xl text-muted-foreground max-w-[58ch] leading-relaxed">
-              {{ slides[currentSlide].description }}
-            </p>
+        <p class="text-base sm:text-lg text-muted-foreground max-w-[54ch] leading-relaxed">
+          From native Android &amp; iOS apps and custom CRM/billing systems to official WhatsApp, Meta, Facebook, and Gmail integrations—shipped weekly by senior engineers.
+        </p>
 
-            <div class="flex flex-wrap items-center gap-4">
-              <NuxtLink to="/contact" class="group inline-flex items-center justify-center rounded-full text-sm font-bold h-12 px-8 relative overflow-hidden bg-primary text-primary-foreground hover:bg-primary/90 shadow-brand transition-all hover:-translate-y-0.5">
-                {{ slides[currentSlide].cta }}
-                <ArrowRight class="transition-transform group-hover:translate-x-1 ml-2 size-4" />
-              </NuxtLink>
-              <NuxtLink to="/services" class="inline-flex items-center justify-center rounded-full text-sm font-bold h-12 px-8 border-2 border-primary/20 bg-transparent hover:bg-primary/5 text-primary transition-all">
-                See Our Work
-              </NuxtLink>
-            </div>
-            
-            <!-- Navigation Buttons -->
-            <div class="flex items-center gap-3 pt-4">
-              <button @click="prevSlide" class="size-10 rounded-full border border-border bg-background/50 backdrop-blur flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all">
-                <ChevronLeft class="size-5" />
-              </button>
-              <div class="flex gap-1.5">
-                <div v-for="(_, i) in slides" :key="i" class="h-1.5 rounded-full transition-all duration-300" :class="i === currentSlide ? 'w-6 bg-primary' : 'w-1.5 bg-border'"></div>
-              </div>
-              <button @click="nextSlide" class="size-10 rounded-full border border-border bg-background/50 backdrop-blur flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all">
-                <ChevronRight class="size-5" />
-              </button>
+        <!-- Shiprocket-Style Inline Quick Start Conversion Bar -->
+        <form
+          @submit.prevent="handleQuickStart"
+          class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 p-2 rounded-2xl sm:rounded-full border border-border bg-card shadow-elegant max-w-xl"
+        >
+          <input
+            v-model="quickContact"
+            type="text"
+            placeholder="Enter your work email or WhatsApp number..."
+            class="flex-1 bg-transparent px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+          />
+          <button
+            type="submit"
+            class="group inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-full text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-6 shadow-brand transition-all duration-300 shrink-0"
+          >
+            Get Free Roadmap
+            <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+          </button>
+        </form>
+
+        <!-- Connected Real Brand Ecosystem Strip -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-muted-foreground mr-1">Built-in integrations:</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div
+              v-for="b in (['whatsapp', 'meta', 'facebook', 'instagram', 'gmail', 'razorpay', 'android', 'apple'] as BrandKey[])"
+              :key="b"
+              :title="b"
+              class="size-8 rounded-xl border border-border bg-card flex items-center justify-center p-1.5 shadow-soft hover:scale-110 transition-transform"
+            >
+              <SiteBrandIcon :name="b" size-class="size-4" />
             </div>
           </div>
-        </transition>
+        </div>
 
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm text-muted-foreground">
-          <div v-for="f in features" :key="f" class="flex items-center gap-2">
-            <CheckCircle2 class="size-4 text-brand-green" />
-            <span class="font-medium text-foreground">{{ f }}</span>
+        <!-- Client Proof Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-3 border-t border-border/70">
+          <div class="flex items-center -space-x-2.5 shrink-0">
+            <img
+              v-for="avatar in clientAvatars"
+              :key="avatar.src"
+              :src="avatar.src"
+              :alt="avatar.alt"
+              class="size-10 rounded-full object-cover ring-2 ring-background shadow-sm"
+            />
+            <div class="size-10 rounded-full bg-primary/10 text-primary ring-2 ring-background flex items-center justify-center text-xs font-bold">
+              30+
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1 text-amber-500">
+              <Star v-for="n in 5" :key="n" class="size-3.5 fill-current" />
+              <span class="ml-1.5 text-xs font-bold text-foreground">5.0 Verified Delivery</span>
+            </div>
+            <p class="text-xs text-muted-foreground">
+              Trusted by 30+ startups &amp; enterprise teams across India &amp; globally
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+          <div v-for="f in features" :key="f" class="flex items-center gap-1.5">
+            <CheckCircle2 class="size-3.5 text-brand-green shrink-0" />
+            <span class="font-medium text-foreground/90">{{ f }}</span>
           </div>
         </div>
       </div>
 
-      <!-- Rotating Visual Side -->
-      <div class="lg:col-span-5 relative flex justify-center items-center h-[600px]">
-        <transition mode="out-in" enter-active-class="transition duration-700 ease-out" enter-from-class="opacity-0 scale-90 rotate-2" enter-to-class="opacity-100 scale-100 rotate-0" leave-active-class="transition duration-400 ease-in" leave-from-class="opacity-100 scale-100 rotate-0" leave-to-class="opacity-0 scale-110 -rotate-2">
-          <div :key="currentSlide" class="relative w-full">
-            
-            <!-- Mobile Visual -->
-            <div v-if="slides[currentSlide].id === 'mobile'" class="relative mx-auto w-[300px] h-[600px] rounded-[3rem] border-[8px] border-surface-muted bg-card shadow-elegant overflow-hidden hover-lift group">
-              <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-surface-muted rounded-b-2xl z-20"></div>
-              <div class="relative w-full h-full bg-background overflow-hidden flex flex-col p-6 pt-12 space-y-6">
-                <div class="h-8 w-1/2 bg-secondary rounded-full"></div>
-                <div class="h-40 w-full bg-gradient-to-tr from-primary to-brand-green rounded-2xl flex items-center justify-center">
-                  <Smartphone class="size-16 text-white" />
-                </div>
-                <div class="space-y-3">
-                  <div class="h-4 w-full bg-secondary rounded"></div>
-                  <div class="h-4 w-3/4 bg-secondary rounded"></div>
-                  <div class="h-20 w-full bg-secondary/50 rounded-xl"></div>
-                </div>
-              </div>
-            </div>
+      <!-- Right Column: Shiprocket-Style Frameless Cutout / Organic Floating Visual Composition -->
+      <div class="lg:col-span-6 relative flex flex-col items-center justify-center pt-4 lg:pt-0">
+        <!-- Orbital SVG Rings & Soft Radial Aura behind PNG-style Subject -->
+        <div class="relative w-full max-w-[540px] mx-auto flex items-center justify-center py-6 sm:py-8">
+          <!-- Rotating subtle dashed ring (Shiprocket signature backdrop) -->
+          <div class="absolute size-[300px] sm:size-[420px] rounded-full border border-dashed border-primary/25 animate-spin-slow pointer-events-none" />
+          <div class="absolute size-[240px] sm:size-[340px] rounded-full bg-gradient-to-tr from-primary/15 via-brand-green/10 to-brand-red/15 blur-2xl pointer-events-none" />
 
-            <!-- Web Visual -->
-            <div v-else-if="slides[currentSlide].id === 'web'" class="relative mx-auto w-full max-w-md aspect-[4/3] rounded-2xl border-4 border-surface-muted bg-card shadow-elegant overflow-hidden hover-lift group">
-              <div class="absolute top-0 inset-x-0 h-8 bg-surface-muted flex items-center px-4 gap-2">
-                 <div class="size-2 rounded-full bg-brand-red"></div>
-                 <div class="size-2 rounded-full bg-amber-400"></div>
-                 <div class="size-2 rounded-full bg-brand-green"></div>
-                 <div class="mx-auto w-32 h-3 bg-background/50 rounded-full"></div>
+          <!-- Frameless Organic Arch Subject (No boxy browser window!) -->
+          <transition
+            mode="out-in"
+            enter-active-class="transition duration-500 ease-out"
+            enter-from-class="opacity-0 scale-95"
+            enter-to-class="opacity-100 scale-100"
+            leave-active-class="transition duration-250 ease-in"
+            leave-from-class="opacity-100 scale-100"
+            leave-to-class="opacity-0 scale-95"
+          >
+            <div :key="heroSubjects[activeSubject].id" class="relative w-[270px] sm:w-[350px] md:w-[380px]">
+              <!-- Arch / PNG-like Seamless Cutout Mask with Bottom Background Fade -->
+              <div class="relative aspect-[4/4.6] rounded-t-[11rem] rounded-b-[2.5rem] overflow-hidden shadow-[0_28px_60px_-15px_rgba(29,78,216,0.22)]">
+                <img
+                  :src="heroSubjects[activeSubject].image"
+                  :alt="heroSubjects[activeSubject].alt"
+                  class="w-full h-full object-cover object-top"
+                />
+                <!-- Seamless bottom gradient fade into page canvas (gives floating cutout look!) -->
+                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/60 to-transparent pointer-events-none" />
               </div>
-              <div class="mt-8 p-6 space-y-4">
-                 <div class="flex gap-4">
-                    <div class="size-20 rounded-xl bg-primary/10 flex items-center justify-center"><Globe class="size-10 text-primary" /></div>
-                    <div class="flex-1 space-y-2">
-                       <div class="h-4 w-1/2 bg-secondary rounded"></div>
-                       <div class="h-4 w-full bg-secondary rounded"></div>
+
+              <!-- Floating Device Mockup Overlapping Bottom-Right (like PNG product render) -->
+              <div class="hidden sm:block absolute -bottom-3 -right-8 md:-right-12 w-[155px] md:w-[175px] rounded-[1.6rem] border-[5px] border-foreground/90 bg-card shadow-elegant overflow-hidden animate-float">
+                <div class="aspect-[4/4.8] relative overflow-hidden">
+                  <img
+                    :src="heroSubjects[activeSubject].phoneImage"
+                    :alt="heroSubjects[activeSubject].phoneAlt"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/80 to-transparent text-white text-[10px] font-bold flex items-center justify-between">
+                    <span>Live UI</span>
+                    <span class="size-1.5 rounded-full bg-brand-green animate-pulse"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Telemetry Card 1 (Top Left) -->
+              <div class="absolute top-6 -left-3 sm:-left-12 z-20 rounded-2xl border border-border/90 bg-card/95 backdrop-blur-xl px-3.5 py-2.5 shadow-elegant animate-float-slow max-w-[210px]">
+                <div class="flex items-center gap-2.5">
+                  <div class="flex items-center -space-x-1 shrink-0">
+                    <SiteBrandIcon name="whatsapp" size-class="size-5" />
+                    <SiteBrandIcon name="meta" size-class="size-5" />
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-foreground truncate">{{ heroSubjects[activeSubject].badgeTop }}</div>
+                    <div class="text-[10px] text-brand-green font-semibold flex items-center gap-1">
+                      <BellRing class="size-3" />
+                      {{ heroSubjects[activeSubject].badgeTopSub }}
                     </div>
-                 </div>
-                 <div class="grid grid-cols-3 gap-2">
-                    <div class="h-16 bg-secondary rounded-lg"></div>
-                    <div class="h-16 bg-secondary rounded-lg"></div>
-                    <div class="h-16 bg-secondary rounded-lg"></div>
-                 </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Telemetry Card 2 (Bottom Left) -->
+              <div class="absolute bottom-5 -left-2 sm:-left-10 z-20 rounded-2xl border border-border/90 bg-card/95 backdrop-blur-xl px-3.5 py-2.5 shadow-elegant animate-float max-w-[215px]">
+                <div class="flex items-center gap-2.5">
+                  <div class="size-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <TrendingUp class="size-4" />
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-foreground truncate">{{ heroSubjects[activeSubject].badgeBottom }}</div>
+                    <div class="text-[10px] text-muted-foreground font-medium">{{ heroSubjects[activeSubject].badgeBottomSub }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Gmail + Security Pill (Top Right) -->
+              <div class="hidden sm:flex absolute top-14 -right-6 md:-right-10 z-20 items-center gap-2 rounded-full border border-border bg-card/95 backdrop-blur-xl px-3 py-1.5 shadow-elegant animate-float-slow">
+                <SiteBrandIcon name="gmail" size-class="size-4" />
+                <ShieldCheck class="size-3.5 text-brand-green" />
+                <span class="text-[11px] font-bold text-foreground">100% Verified</span>
               </div>
             </div>
+          </transition>
+        </div>
 
-            <!-- Custom Visual -->
-            <div v-else-if="slides[currentSlide].id === 'custom'" class="relative mx-auto w-full max-w-sm aspect-square rounded-3xl border-4 border-surface-muted bg-card shadow-elegant overflow-hidden hover-lift group p-8 space-y-6">
-               <div class="flex items-center justify-between">
-                  <div class="p-3 rounded-2xl bg-brand-green/10 text-brand-green"><Database class="size-8" /></div>
-                  <div class="text-right">
-                     <div class="text-xs font-bold uppercase opacity-50">Database Status</div>
-                     <div class="text-brand-green font-bold">Synchronized</div>
-                  </div>
-               </div>
-               <div class="space-y-4">
-                  <div v-for="i in 3" :key="i" class="flex items-center gap-4 p-3 rounded-xl bg-secondary/50 border border-border">
-                     <div class="size-8 rounded-lg bg-background flex items-center justify-center"><Shield class="size-4 text-primary" /></div>
-                     <div class="h-2 w-1/2 bg-muted-foreground/30 rounded"></div>
-                     <div class="ml-auto size-2 rounded-full bg-brand-green"></div>
-                  </div>
-               </div>
-               <div class="h-12 w-full bg-primary rounded-xl flex items-center justify-center font-bold text-white text-sm">Generate Report</div>
-            </div>
-
-            <!-- Meta Integration Visual -->
-            <div v-else-if="slides[currentSlide].id === 'meta'" class="relative mx-auto w-full max-w-sm aspect-square rounded-3xl border-4 border-surface-muted bg-card shadow-elegant overflow-hidden hover-lift group p-8">
-               <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-               <div class="relative z-10 space-y-8">
-                  <div class="flex justify-center">
-                     <div class="relative">
-                        <div class="absolute inset-0 bg-primary/20 blur-2xl rounded-full animate-pulse"></div>
-                        <div class="relative size-24 rounded-full bg-primary flex items-center justify-center shadow-brand">
-                           <Zap class="size-12 text-white" />
-                        </div>
-                     </div>
-                  </div>
-                  <div class="space-y-4">
-                     <div class="flex items-center justify-between p-4 rounded-2xl bg-secondary/80 border border-border backdrop-blur">
-                        <div class="flex items-center gap-3">
-                           <div class="size-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500"><Facebook class="size-6" /></div>
-                           <span class="text-sm font-bold">Facebook Ads</span>
-                        </div>
-                        <div class="size-2 rounded-full bg-brand-green animate-pulse"></div>
-                     </div>
-                     <div class="flex items-center justify-between p-4 rounded-2xl bg-secondary/80 border border-border backdrop-blur">
-                        <div class="flex items-center gap-3">
-                           <div class="size-10 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-500"><Smartphone class="size-6" /></div>
-                           <span class="text-sm font-bold">Instagram API</span>
-                        </div>
-                        <div class="size-2 rounded-full bg-brand-green animate-pulse"></div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-
-            <!-- AI Integration Visual -->
-            <div v-else class="relative mx-auto w-full max-w-sm aspect-square rounded-3xl border-4 border-surface-muted bg-card shadow-elegant overflow-hidden hover-lift group p-8 overflow-hidden">
-               <div class="absolute inset-0 bg-gradient-to-tr from-brand-green/10 via-transparent to-primary/10"></div>
-               <div class="relative z-10 h-full flex flex-col justify-center gap-6">
-                  <div class="flex items-center gap-4 animate-fade-in">
-                     <div class="size-12 rounded-xl bg-brand-green/20 flex items-center justify-center"><Brain class="size-6 text-brand-green" /></div>
-                     <div class="flex-1 space-y-2">
-                        <div class="h-2 w-3/4 bg-brand-green/40 rounded"></div>
-                        <div class="h-2 w-full bg-brand-green/20 rounded"></div>
-                     </div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-4">
-                     <div v-for="i in 4" :key="i" class="p-4 rounded-2xl bg-background/60 border border-border backdrop-blur flex flex-col gap-2">
-                        <div class="size-3 rounded-full bg-brand-green/40"></div>
-                        <div class="h-1.5 w-full bg-muted-foreground/20 rounded"></div>
-                        <div class="h-1.5 w-2/3 bg-muted-foreground/10 rounded"></div>
-                     </div>
-                  </div>
-                  <div class="p-4 rounded-2xl bg-primary text-white font-bold text-center text-xs tracking-widest shadow-brand">
-                     RUNNING NEURAL ENGINE...
-                  </div>
-               </div>
-            </div>
-          </div>
-        </transition>
-        
-        <!-- Glowing background -->
-        <div class="absolute inset-0 -z-10 bg-gradient-to-tr from-primary/20 via-brand-red/10 to-brand-green/20 blur-[80px] rounded-full scale-110 animate-pulse"></div>
+        <!-- Interactive Subject Switcher Pills Below Hero Visual -->
+        <div class="flex items-center gap-2 p-1.5 rounded-full border border-border bg-card/90 backdrop-blur shadow-soft mt-2 z-20">
+          <button
+            v-for="(subj, idx) in heroSubjects"
+            :key="subj.id"
+            @click="activeSubject = idx"
+            :class="[
+              'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300',
+              activeSubject === idx
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
+            ]"
+          >
+            {{ subj.label }}
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- infinite marquee tech ticker -->
-    <div class="border-y border-border bg-surface-muted/60 overflow-hidden mt-8">
-      <div class="flex w-max animate-marquee py-4 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-        <span v-for="(s, i) in [...stacks, ...stacks]" :key="i" class="flex items-center gap-6 px-6 shrink-0">
-          <span class="size-1 rounded-full bg-primary" />
-          {{ s }}
+    <!-- Real Brand Icon Infinite Marquee Ticker -->
+    <div class="border-y border-border bg-surface/90 backdrop-blur-sm overflow-hidden mt-6 marquee-pause">
+      <div class="flex w-max animate-marquee py-3.5 text-xs font-semibold text-muted-foreground">
+        <span
+          v-for="(item, i) in [...tickerBrands, ...tickerBrands]"
+          :key="i"
+          class="flex items-center gap-2.5 px-5 sm:px-7 shrink-0 hover:text-foreground transition-colors"
+        >
+          <SiteBrandIcon :name="item.icon" size-class="size-5" />
+          <span>{{ item.name }}</span>
         </span>
       </div>
     </div>

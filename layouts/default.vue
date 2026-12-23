@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { Sun, Moon, ArrowUpRight, Menu, X } from 'lucide-vue-next'
 
 const open = ref(false)
 const scrolled = ref(false)
+const isDark = ref(false)
 
 const links = [
   { href: "/", label: "Home" },
@@ -15,12 +17,28 @@ const links = [
 ]
 
 const onScroll = () => {
-  scrolled.value = window.scrollY > 8
+  scrolled.value = window.scrollY > 16
+}
+
+const applyTheme = (dark: boolean) => {
+  isDark.value = dark
+  if (typeof document !== 'undefined') {
+    document.documentElement.classList.toggle('dark', dark)
+    localStorage.setItem('pv-theme', dark ? 'dark' : 'light')
+  }
+}
+
+const toggleTheme = () => {
+  applyTheme(!isDark.value)
 }
 
 onMounted(() => {
   onScroll()
   window.addEventListener("scroll", onScroll, { passive: true })
+  const saved = localStorage.getItem('pv-theme')
+  if (saved === 'dark') {
+    applyTheme(true)
+  }
 })
 
 onUnmounted(() => {
@@ -29,54 +47,72 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-background overflow-x-clip flex flex-col">
+  <div class="min-h-screen bg-background text-foreground overflow-x-clip flex flex-col">
+    <SiteScrollProgress />
+
     <header
       :class="[
         'fixed top-0 left-1/2 -translate-x-1/2 z-50 w-full transition-all duration-500',
-        scrolled ? 'max-w-7xl px-4 pt-4' : 'max-w-none px-0 pt-0'
+        scrolled ? 'max-w-7xl px-4 pt-3' : 'max-w-none px-0 pt-0'
       ]"
     >
       <div 
         :class="[
-          'mx-auto flex h-16 items-center justify-between px-6 transition-all duration-500',
+          'mx-auto flex h-16 items-center justify-between px-5 lg:px-8 transition-all duration-500',
           scrolled 
-            ? 'rounded-full border border-border bg-background/80 backdrop-blur-xl shadow-elegant' 
-            : 'rounded-none border-b border-transparent bg-transparent'
+            ? 'rounded-full border border-border/80 bg-background/80 backdrop-blur-xl shadow-elegant' 
+            : 'rounded-none border-b border-border/40 bg-background/60 backdrop-blur-md'
         ]"
       >
-        <NuxtLink to="/" class="flex items-center gap-2.5 group">
+        <NuxtLink to="/" class="flex items-center gap-2.5 group shrink-0">
           <div class="relative overflow-hidden rounded-lg">
-             <img src="/logo.png" alt="PacketVision logo" class="h-16 w-16 object-contain transition-transform group-hover:scale-110" />
+            <img src="/logo.png" alt="PacketVision logo" class="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-110" />
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-bold text-base tracking-tight text-foreground">PacketVision</span>
+            <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">Engineering Studio</span>
           </div>
         </NuxtLink>
 
-        <nav class="hidden items-center gap-6 lg:flex">
+        <nav class="hidden items-center gap-1 lg:flex">
           <NuxtLink
             v-for="l in links"
             :key="l.href"
             :to="l.href"
-            class="text-sm font-semibold text-muted-foreground transition-all hover:text-primary relative group/link"
-            active-class="text-primary"
+            class="px-3.5 py-2 rounded-full text-sm font-medium text-muted-foreground transition-all duration-200 hover:text-foreground hover:bg-secondary/70"
+            active-class="!text-primary !bg-primary/10 font-semibold"
           >
             {{ l.label }}
-            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover/link:w-full"></span>
           </NuxtLink>
         </nav>
 
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2.5">
+          <button
+            @click="toggleTheme"
+            :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+            class="size-9 rounded-full border border-border bg-card/80 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all duration-200"
+          >
+            <Sun v-if="isDark" class="size-4" />
+            <Moon v-else class="size-4" />
+          </button>
+
           <div class="hidden md:block">
-            <NuxtLink to="/contact" class="inline-flex items-center justify-center rounded-full text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-6 transition-all hover:shadow-brand hover:-translate-y-0.5">
+            <NuxtLink
+              to="/contact"
+              class="group inline-flex items-center justify-center gap-1.5 rounded-full text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-5 transition-all duration-300 shadow-brand hover:-translate-y-0.5"
+            >
               Start a Project
+              <ArrowUpRight class="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </NuxtLink>
           </div>
 
           <button
             aria-label="Toggle menu"
-            class="lg:hidden p-2 rounded-full hover:bg-secondary transition-colors"
+            class="lg:hidden p-2 rounded-full border border-border bg-card/80 hover:bg-secondary transition-colors"
             @click="open = !open"
           >
-            <svg v-if="!open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-            <svg v-else xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <Menu v-if="!open" class="size-5" />
+            <X v-else class="size-5" />
           </button>
         </div>
       </div>
@@ -89,7 +125,7 @@ onUnmounted(() => {
         leave-from-class="transform translate-y-0 opacity-100"
         leave-to-class="transform -translate-y-4 opacity-0"
       >
-        <div v-if="open" class="lg:hidden mt-4 rounded-3xl border border-border bg-background/95 backdrop-blur-xl shadow-elegant p-4">
+        <div v-if="open" class="lg:hidden mt-3 mx-4 rounded-2xl border border-border bg-background/95 backdrop-blur-xl shadow-elegant p-4">
           <nav class="flex flex-col gap-1">
             <NuxtLink
               v-for="l in links"
@@ -97,12 +133,17 @@ onUnmounted(() => {
               :to="l.href"
               @click="open = false"
               class="rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-all"
-              active-class="bg-secondary text-primary font-bold"
+              active-class="bg-primary/10 text-primary font-semibold"
             >
               {{ l.label }}
             </NuxtLink>
-            <NuxtLink to="/contact" @click="open = false" class="mt-4 inline-flex items-center justify-center rounded-xl text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-4 shadow-brand">
+            <NuxtLink
+              to="/contact"
+              @click="open = false"
+              class="mt-3 inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-4 shadow-brand"
+            >
               Start a Project
+              <ArrowUpRight class="size-4" />
             </NuxtLink>
           </nav>
         </div>

@@ -1,149 +1,165 @@
 <script setup lang="ts">
-import { 
-  Users, Zap, Eye, Layers, Rocket,
-  CheckCircle2
-} from "lucide-vue-next";
+import { Users, Zap, Eye, Layers, Rocket, CheckCircle2, ArrowRight } from "lucide-vue-next";
+
+useSeoMeta({
+  title: 'Delivery Process — 5-Phase Engineering Engine | PacketVision',
+  description: 'Explore our transparent 5-phase software delivery framework: Discovery, Architecture R&D, Interactive Prototype, Weekly Friday Staging Drops, and Launch.',
+  ogTitle: 'PacketVision 5-Phase Delivery Engine',
+  ogImage: '/images/studio-collaboration.jpg',
+})
 
 useHead({
-  title: 'Our Process — From Concept to Scale',
-  meta: [
-    { name: 'description', content: 'Explore our 5-phase engineering delivery engine: Briefing, R&D, Demo, Stage-by-Stage, and Full Completion.' }
-  ]
+  link: [{ rel: 'canonical', href: 'https://packetvision.solutions/process' }]
 })
 
 const processSteps = [
   {
     id: "client-details",
-    title: "Phase 01: Client Briefing & Details",
+    title: "Phase 01: Discovery & Specification",
     tag: "Day 1–3",
     icon: Users,
-    color: "primary",
-    description: "We start by gathering in-depth details from you. We listen to your vision, understand your target audience, and document every technical and business requirement to ensure a rock-solid foundation for the project.",
-    outcomes: ["Project Specification Document", "User Requirement Mapping", "Functional Scope Definition"]
+    textClass: "text-primary",
+    bgClass: "bg-primary/10",
+    badgeClass: "text-primary border-primary/30 bg-primary/5",
+    dotClass: "bg-primary",
+    description: "We gather in-depth technical and business requirements—mapping user personas, edge cases, and integration points into a crystal-clear blueprint.",
+    outcomes: ["Project Specification Document", "User Flow & Data Mapping", "Fixed-Scope Milestone Plan"]
   },
   {
     id: "rnd",
-    title: "Phase 02: Research & Development (R&D)",
+    title: "Phase 02: Architecture & R&D",
     tag: "Week 1",
     icon: Zap,
-    color: "brand-red",
-    description: "Our team dived into deep research and development. We explore the best technology stacks, conduct competitive analysis, and prototype complex features to ensure technical excellence, security, and scalability.",
-    outcomes: ["Technical Architecture Plan", "Technology Stack Selection", "Core Feature Prototyping"]
+    textClass: "text-brand-red",
+    bgClass: "bg-brand-red/10",
+    badgeClass: "text-brand-red border-brand-red/30 bg-brand-red/5",
+    dotClass: "bg-brand-red",
+    description: "Our senior architects design your database schema, API contracts, security model, and cloud topology to ensure long-term scalability.",
+    outcomes: ["Technical Architecture Plan", "Stack & Infrastructure Setup", "Core Risk Prototyping"]
   },
   {
     id: "demo",
-    title: "Phase 03: Interactive Demo",
+    title: "Phase 03: Interactive Prototype",
     tag: "Week 2",
     icon: Eye,
-    color: "brand-green",
-    description: "Before full-scale development, we present an interactive demo. This allows you to visualize the user journey, experience the interface, and provide critical feedback on the design and flow before we proceed.",
-    outcomes: ["Clickable Prototypes", "UI/UX Design Approval", "Visual Style Guide"]
+    textClass: "text-brand-green",
+    bgClass: "bg-brand-green/10",
+    badgeClass: "text-brand-green border-brand-green/30 bg-brand-green/5",
+    dotClass: "bg-brand-green",
+    description: "Before full engineering scale-up, you click through an interactive prototype to validate UX flows, visual hierarchy, and key screens.",
+    outcomes: ["Clickable UX Prototype", "Design System Tokens", "Stakeholder Sign-Off"]
   },
   {
     id: "milestones",
-    title: "Phase 04: Stage-by-Stage Completion",
+    title: "Phase 04: Weekly Friday Staging Drops",
     tag: "Weeks 3–6",
     icon: Layers,
-    color: "primary",
-    description: "We build your product in transparent stages. Every milestone is a step toward completion, with regular builds shared for review. You see the product evolve week by week, from initial modules to the final launch-ready platform.",
-    outcomes: ["Bi-Weekly Milestone Releases", "Continuous Feedback Integration", "Final QA Testing"]
+    textClass: "text-primary",
+    bgClass: "bg-primary/10",
+    badgeClass: "text-primary border-primary/30 bg-primary/5",
+    dotClass: "bg-primary",
+    description: "Every Friday you receive a live staging build to test actual shipped modules. Continuous feedback keeps your launch on schedule with zero surprises.",
+    outcomes: ["Weekly Live Staging Links", "Automated Integration Tests", "Performance Profiling"]
   },
   {
     id: "completion",
-    title: "Phase 05: Full Project Completion",
+    title: "Phase 05: Production Launch & Handover",
     tag: "Week 7+",
     icon: Rocket,
-    color: "brand-red",
-    description: "The final delivery of your fully completed project. We perform a comprehensive handover, providing you with full source code access, technical documentation, and a production-ready environment for your official launch.",
-    outcomes: ["Full Source Code Handover", "Technical Documentation", "Production Deployment"]
+    textClass: "text-brand-red",
+    bgClass: "bg-brand-red/10",
+    badgeClass: "text-brand-red border-brand-red/30 bg-brand-red/5",
+    dotClass: "bg-brand-red",
+    description: "Zero-downtime deployment to App Stores or Cloud, complete with full GitHub repository transfer, technical docs, and optional ongoing retainers.",
+    outcomes: ["100% Source Code Handover", "Technical Documentation", "Production Monitoring Setup"]
   }
 ];
 </script>
 
 <template>
   <div class="overflow-hidden bg-background">
-    <!-- Header -->
-    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-24 border-b border-border">
-      <div class="container text-center max-w-3xl mx-auto animate-fade-up">
-        <div class="font-mono text-xs uppercase tracking-widest text-primary mb-4">
-          // How We Operate
-        </div>
-        <h1 class="font-display text-5xl md:text-6xl font-bold tracking-tighter mb-6">
-          A calm, predictable <br/>
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 border-b border-border bg-surface">
+      <div class="absolute inset-0 grid-blueprint grid-blueprint-fade opacity-60 pointer-events-none" />
+      <div class="container relative z-10 text-center max-w-3xl mx-auto animate-fade-up">
+        <span class="inline-flex items-center rounded-full bg-primary/10 text-primary px-3.5 py-1 text-xs font-semibold mb-4">
+          How We Operate
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6">
+          A calm, predictable <br />
           <span class="text-brand-green">delivery engine.</span>
         </h1>
-        <p class="text-xl text-muted-foreground leading-relaxed">
-          We replaced chaotic agency guesswork with a rigid, transparent framework. You always know what is being built, when it ships, and exactly how much it costs.
+        <p class="text-base sm:text-xl text-muted-foreground leading-relaxed mb-10">
+          We replaced chaotic agency guesswork with a transparent 5-phase framework. You always know what ships next and when.
         </p>
+        <div class="rounded-2xl sm:rounded-3xl border border-border bg-card p-2 shadow-elegant max-w-3xl mx-auto">
+          <img
+            src="/images/studio-collaboration.jpg"
+            alt="PacketVision engineering sprint planning"
+            class="w-full rounded-xl sm:rounded-2xl aspect-[16/9] object-cover"
+          />
+        </div>
       </div>
     </section>
 
-    <!-- Timeline Section -->
-    <section class="relative py-20 lg:py-32">
+    <section class="relative py-16 sm:py-20 lg:py-28">
       <div class="container max-w-5xl">
-        
         <div class="relative">
-          <!-- Vertical Line -->
           <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-border -translate-x-1/2"></div>
-          
-          <div class="space-y-24">
-            <SiteReveal 
-              v-for="(step, index) in processSteps" 
+
+          <div class="space-y-12 md:space-y-20">
+            <SiteReveal
+              v-for="(step, index) in processSteps"
               :key="step.id"
               :animation="index % 2 === 0 ? 'fade-left' : 'fade-right'"
               class="relative"
             >
-              <div class="relative flex flex-col md:flex-row items-center gap-8 lg:gap-16 group">
-                <!-- Center Node (Visible on Desktop) -->
-                <div class="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background border-4 border-card shadow-elegant items-center justify-center z-10 transition-transform duration-500 group-hover:scale-125">
-                  <div :class="['w-4 h-4 rounded-full', 'bg-' + step.color, 'shadow-[0_0_15px_rgba(0,0,0,0.5)]', 'shadow-' + step.color]"></div>
+              <div class="relative flex flex-col md:flex-row items-center gap-6 lg:gap-14 group">
+                <div class="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-12 rounded-full bg-background border-4 border-card shadow-elegant items-center justify-center z-10 transition-transform duration-500 group-hover:scale-110">
+                  <div :class="['size-4 rounded-full', step.dotClass]"></div>
                 </div>
 
-                <!-- Left Side Content (Even indices) / Right Side Content (Odd indices) -->
-                <div :class="['w-full md:w-1/2', index % 2 === 0 ? 'md:text-right md:pr-12' : 'md:order-2 md:pl-12']">
-                  
-                  <!-- Mobile Node / Tag -->
-                  <div :class="['inline-flex items-center gap-2 mb-4', index % 2 === 0 ? 'md:flex-row-reverse' : '']">
-                    <span :class="['inline-block font-mono text-[10px] uppercase tracking-widest border px-3 py-1.5 rounded-full', 
-                      step.color === 'primary' ? 'text-primary border-primary/30 bg-primary/5' : 
-                      step.color === 'brand-red' ? 'text-brand-red border-brand-red/30 bg-brand-red/5' : 
-                      'text-brand-green border-brand-green/30 bg-brand-green/5'
-                    ]">
-                      {{ step.tag }}
-                    </span>
-                    <div :class="['w-10 h-10 rounded-lg flex items-center justify-center bg-secondary', 'text-' + step.color]">
-                      <component :is="step.icon" class="w-5 h-5" />
+                <div :class="['w-full md:w-1/2', index % 2 === 0 ? 'md:pr-10' : 'md:order-2 md:pl-10']">
+                  <SiteSpotlightCard class="p-6 sm:p-8">
+                    <div class="flex items-center justify-between gap-3 mb-5">
+                      <span :class="['inline-block text-[11px] uppercase tracking-wider border px-3 py-1 rounded-full font-bold', step.badgeClass]">
+                        {{ step.tag }}
+                      </span>
+                      <div :class="['size-10 rounded-xl flex items-center justify-center', step.bgClass, step.textClass]">
+                        <component :is="step.icon" class="size-5" />
+                      </div>
                     </div>
-                  </div>
 
-                  <h3 class="font-display text-3xl font-bold tracking-tight mb-4 group-hover:text-primary transition-colors">
-                    {{ step.title }}
-                  </h3>
-                  <p class="text-lg text-muted-foreground leading-relaxed mb-6">
-                    {{ step.description }}
-                  </p>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold tracking-tight mb-3 group-hover:text-primary transition-colors">
+                      {{ step.title }}
+                    </h3>
+                    <p class="text-muted-foreground leading-relaxed mb-6 text-sm sm:text-base">
+                      {{ step.description }}
+                    </p>
 
-                  <!-- Outcomes Box -->
-                  <div :class="['p-5 rounded-xl border border-border bg-surface-muted text-left', index % 2 === 0 ? 'md:ml-auto' : '']">
-                    <h4 class="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-3">Key Deliverables</h4>
-                    <ul class="space-y-2">
-                      <li v-for="outcome in step.outcomes" :key="outcome" class="flex items-start gap-2 text-sm font-medium">
-                        <CheckCircle2 :class="['w-4 h-4 shrink-0 mt-0.5', 'text-' + step.color]" />
-                        {{ outcome }}
-                      </li>
-                    </ul>
-                  </div>
-
+                    <div class="p-4 rounded-xl border border-border bg-surface-muted/70">
+                      <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-3">Key Deliverables</h4>
+                      <ul class="space-y-2">
+                        <li v-for="outcome in step.outcomes" :key="outcome" class="flex items-start gap-2 text-sm font-medium">
+                          <CheckCircle2 :class="['size-4 shrink-0 mt-0.5', step.textClass]" />
+                          {{ outcome }}
+                        </li>
+                      </ul>
+                    </div>
+                  </SiteSpotlightCard>
                 </div>
 
-                <!-- Empty spacer for layout -->
                 <div :class="['hidden md:block w-1/2', index % 2 === 0 ? 'md:order-2' : '']"></div>
-
               </div>
             </SiteReveal>
           </div>
         </div>
 
+        <div class="mt-16 sm:mt-20 text-center">
+          <NuxtLink to="/contact" class="inline-flex items-center justify-center gap-2 rounded-full text-base font-bold bg-primary text-primary-foreground h-13 px-9 py-3.5 shadow-brand hover:-translate-y-0.5 transition-all">
+            Kick Off Phase 01 Today
+            <ArrowRight class="size-4" />
+          </NuxtLink>
+        </div>
       </div>
     </section>
   </div>
